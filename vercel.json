@@ -1,0 +1,24 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/about.html", "destination": "/about", "permanent": true },
+    { "source": "/domains.html", "destination": "/domains", "permanent": true },
+    { "source": "/projects.html", "destination": "/projects", "permanent": true },
+    { "source": "/career.html", "destination": "/career", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/ezhuminsuperadmin", "destination": "/admin.html" },
+    { "source": "/admin", "destination": "/404" },
+    { "source": "/admin.html", "destination": "/404" }
+  ],
+  "headers": [
+    {
+      "source": "/ezhuminsuperadmin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ]
+}

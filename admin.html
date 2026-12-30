@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | EZHUMIN TECHNOLOGIES</title>
+
+    <!-- SEO: No index for admin page -->
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+    <link rel="shortcut icon" href="/favicon.ico?v=3">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicons/favicon-48x48.png?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicons/favicon-192x192.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png?v=3">
+    <link rel="manifest" href="/site.webmanifest?v=3">
+    <meta name="theme-color" content="#FFFFFF">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/main.css?v=13.0">
+    <link rel="stylesheet" href="css/admin.css?v=2">
+    <link rel="stylesheet" href="css/admin-career.css?v=4">
+    <link rel="stylesheet" href="css/theme-light.css?v=33">
+
+    <style>
+        body {
+            font-family: 'Inter', var(--font-sans, sans-serif);
+        }
+
+        .admin-floating-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(5, 5, 10, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 123, 255, 0.25);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .admin-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(0, 123, 255, 0.1);
+            border: 1px solid rgba(0, 123, 255, 0.3);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #0B3D91;
+            letter-spacing: 0.05em;
+        }
+
+        .admin-status-pill::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #0096FF;
+            box-shadow: 0 0 8px #0096FF;
+        }
+
+        .admin-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-drive-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-drive-top:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #fff;
+        }
+
+        .admin-card-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            background: rgba(5, 5, 10, 0.85);
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .admin-card-controls {
+            padding: 10px 14px;
+            background: rgba(10, 10, 18, 0.9);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .admin-btn-action {
+            flex: 1;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 6px;
+            border: 1px solid var(--color-border);
+            background: var(--color-bg-base);
+            color: #fff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .admin-btn-action:hover {
+            background: var(--color-accent);
+            color: #FFFFFF;
+            border-color: var(--color-accent);
+        }
+
+        .admin-btn-danger:hover {
+            background: #ef4444 !important;
+            color: #fff !important;
+            border-color: #ef4444 !important;
+        }
+
+        /* Layout spacing handled by css/theme-light.css sidebar rules */
+        #dashboard-screen {
+            padding-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================================================
+         LOGIN SCREEN
+    ====================================================================== -->
+    <div id="login-screen">
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="login-logo-area">
+                <img src="assets/logo.png?v=3" alt="EZHUMIN Logo">
+                <div class="login-brand-text">
+                    <span class="brand-name">EZHUMIN TECHNOLOGIES</span>
+                    <span class="brand-sub">ADMIN PORTAL</span>
+                </div>
+            </div>
+
+            <h1 class="login-headline">Admin Sign In</h1>
+            <p class="login-subline">Authorized personnel only. Restricted access.</p>
+
+            <!-- Alert -->
+            <div id="login-alert" class="alert alert-danger" style="display:none; align-items:center; gap:10px;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                    style="flex-shrink:0;">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 8v4M12 16h.01" />
+                </svg>
+                <span id="login-alert-msg"></span>
+            </div>
+
+            <!-- Form -->
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" class="form-control" placeholder="ezhumintech@gmail.com"
+                    autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••••"
+                        autocomplete="current-password" required>
+                    <button type="button" class="btn-toggle-pw" id="toggle-pw-btn"
+                        aria-label="Toggle password visibility">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button id="btn-login" class="btn btn-primary btn-lg">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
+                </svg>
+                Sign In
+            </button>
+
+            <p style="text-align:center; font-size:0.75rem; color:var(--color-text-muted); margin-top:1.5rem;">
+                This portal is for internal use only.<br>
+                <a href="/" style="color:var(--color-accent); text-decoration:none;">← Back to Website</a>
+            </p>
+        </div>
+    </div>
+
+
+    <!-- =====================================================================
+         DASHBOARD SCREEN (Admin View of Full Website)
+    ====================================================================== -->
+    <div id="dashboard-screen" style="display:none; min-height:100vh;">
+
+        <!-- Mobile/Tablet Sidebar Backdrop -->
+        <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
+
+        <!-- Fixed Left Vertical Sidebar -->
+        <aside class="admin-sidebar" id="admin-sidebar" aria-label="Super Admin Sidebar">
+            <div class="admin-sidebar-brand">
+                <div class="admin-sidebar-brand-left">
+                    <img src="assets/logo.png?v=3" alt="EZHUMIN Logo" class="admin-sidebar-logo">
+                    <div>
+                        <span class="admin-sidebar-brand-name">EZHUMIN</span>
+                        <span class="admin-sidebar-brand-sub">ADMIN PORTAL</span>
+                    </div>
+                </div>
+                <button type="button" class="admin-sidebar-close" id="admin-sidebar-close" aria-label="Close sidebar">×</button>
+            </div>
+
+            <div class="admin-sidebar-section-label">Navigation</div>
+            <nav class="admin-tab-bar admin-sidebar-nav" aria-label="Super Admin Sections">
+                <button type="button" class="admin-tab-btn active" data-tab="projects">
+                    <span class="admin-nav-left">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                        <span>Projects</span>
+                    </span>
+                </button>
+                <button type="button" class="admin-tab-btn" data-tab="our-projects-cms">
+                    <span class="admin-nav-left">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        <span>Our Projects</span>
+                    </span>
+                    <span class="admin-tab-badge" id="badge-our-projects-cms">0</span>
+                </button>
+                <button type="button" class="admin-tab-btn" data-tab="career-posts">
+                    <span class="admin-nav-left">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                        <span>Career Posts</span>
+                    </span>
+                    <span class="admin-tab-badge" id="badge-career-posts">0</span>
+                </button>
+                <button type="button" class="admin-tab-btn" data-tab="hero-structure">
+                    <span class="admin-nav-left">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                        <span>Hero &amp; Structure</span>
+                    </span>
+                </button>
+                <button type="button" class="admin-tab-btn" data-tab="about-hero">
+                    <span class="admin-nav-left">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                        <span>About Hero</span>
+                    </span>
+                    <span class="admin-tab-badge" id="badge-about-hero">0</span>
+                </button>
+                <button type="button" class="admin-tab-btn" data-tab="applications">
+                    <span class="admin-nav-left">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>Applications</span>
+                    </span>
+                    <span class="admin-tab-badge" id="badge-career-apps">0</span>
+                </button>
+                <button type="button" class="admin-tab-btn" data-tab="contact-inquiries">
+                    <span class="admin-nav-left">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span>Inquiries</span>
+                    </span>
+                    <span class="admin-tab-badge" id="badge-contact-inquiries">0</span>
+                </button>
+                <button type="button" class="admin-tab-btn" data-tab="chatbot-logs">
+                    <span class="admin-nav-left">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>Chatbot</span>
+                    </span>
+                    <span class="admin-tab-badge" id="badge-chat-logs">0</span>
+                </button>
+                <button type="button" class="admin-tab-btn" data-tab="admin-management" id="nav-admin-management" style="display:none;">
+                    <span class="admin-nav-left">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span>Admin Management</span>
+                    </span>
+                    <span class="admin-tab-badge" id="badge-admins">0</span>
+                </button>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <div class="admin-sidebar-section-label">Quick Actions</div>
+                <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn-drive-top admin-sidebar-action"
+                    title="Open Google Drive (ezhumintech@gmail.com)">
+                    <svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+                        <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da" />
+                        <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47" />
+                        <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335" />
+                        <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d" />
+                        <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc" />
+                        <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 27h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00" />
+                    </svg>
+                    <span>Google Drive</span>
+                </a>
+                <a href="/career" target="_blank" class="btn-drive-top admin-sidebar-action">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    <span>View Career Page ↗</span>
+                </a>
+                <a href="/" target="_blank" class="btn-drive-top admin-sidebar-action">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span>View Live Site</span>
+                </a>
+                <button type="button" class="btn btn-secondary admin-sidebar-logout" id="btn-logout">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Minimal Top Header (Mobile Hamburger + Active Section Title) -->
+        <header class="admin-topbar">
+            <button type="button" class="admin-sidebar-toggle" id="admin-sidebar-toggle" aria-label="Open navigation menu" aria-controls="admin-sidebar" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="admin-topbar-title">
+                <span class="admin-topbar-crumb">Admin Portal</span>
+                <span class="admin-topbar-sep">/</span>
+                <strong id="admin-active-title">Projects</strong>
+            </div>
+        </header>
+
+        <!-- MAIN WEBSITE CONTENT WITH ADMIN OVERLAYS -->
+        <main class="site-main">
+
+            <!-- OUR PROJECTS SECTION (ADMIN EDITABLE) -->
+            <section id="our-projects" class="our-projects-section" style="padding-top:2.5rem;">
+                <div class="section-container">
+
+                    <!-- Admin Control Banner above Projects -->
+                    <div class="admin-projects-banner">
+                        <div>
+                            <div class="admin-panel-eyebrow">⚡ ADMIN MEDIA &amp; PROJECT MANAGER</div>
+                            <h3>Upload Photos &amp; Videos for Our Projects</h3>
+                            <p>Upload from local files or Google Drive. Anything uploaded here becomes instantly visible on the public website for everyone!</p>
+                        </div>
+                        <div class="admin-projects-banner-actions">
+                            <button type="button" id="btn-add-new-project" class="btn btn-primary admin-add-proj-btn">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                                <span>Add New Project Media</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="projects-header">
+                        <p class="section-eyebrow">STUDENT &amp; INDUSTRIAL WORK</p>
+                        <h2 class="section-title">OUR PROJECTS</h2>
+                        <p class="section-subheading">Real engineering. Real results.</p>
+                    </div>
+
+                    <!-- Project Category Filter Tabs -->
+                    <div class="projects-filter-tabs">
+                        <button type="button" class="filter-tab active" data-filter="all">All Projects</button>
+                        <button type="button" class="filter-tab" data-filter="embedded">Embedded Systems</button>
+                        <button type="button" class="filter-tab" data-filter="iot">IoT</button>
+                        <button type="button" class="filter-tab" data-filter="robotics">Robotics</button>
+                        <button type="button" class="filter-tab" data-filter="drone">Drone</button>
+                        <button type="button" class="filter-tab" data-filter="mechanical">Mechanical</button>
+                    </div>
+
+                    <!-- Projects Grid (Rendered dynamically by admin.js) -->
+                    <div class="projects-grid admin-projects-grid" id="projects-grid">
+                        <!-- Project Cards with Admin Edit/Upload Buttons rendered here -->
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 TAB 2: CAREER POSTS MANAGER (Internships / Jobs / Webinars)
+            ============================================================== -->
+            <section id="panel-career-posts" class="admin-panel" style="display:none;">
+                <div class="admin-panel-banner">
+                    <div>
+                        <div class="admin-panel-eyebrow">CAREER PORTAL MANAGER</div>
+                        <h2>Internships, Jobs &amp; Webinars</h2>
+                        <p>Publish, edit, duplicate, close, or delete listings. Changes go live immediately on
+                            career page.</p>
+                    </div>
+                    <button type="button" id="btn-add-career-post" class="admin-btn-cyan">+ Add New Post</button>
+                </div>
+
+                <div class="admin-kpi-row">
+                    <div class="admin-kpi-card">
+                        <div class="admin-kpi-val" id="kpi-internships">0</div>
+                        <div class="admin-kpi-label">Internships</div>
+                    </div>
+                    <div class="admin-kpi-card">
+                        <div class="admin-kpi-val" id="kpi-jobs">0</div>
+                        <div class="admin-kpi-label">Jobs</div>
+                    </div>
+                    <div class="admin-kpi-card">
+                        <div class="admin-kpi-val" id="kpi-webinars">0</div>
+                        <div class="admin-kpi-label">Webinars</div>
+                    </div>
+                    <div class="admin-kpi-card">
+                        <div class="admin-kpi-val" id="kpi-open">0</div>
+                        <div class="admin-kpi-label">Open Listings</div>
+                    </div>
+                </div>
+
+                <div class="admin-filter-row">
+                    <div class="admin-chip-group">
+                        <button type="button" class="admin-chip cp-filter-chip active" data-filter="all">All</button>
+                        <button type="button" class="admin-chip cp-filter-chip"
+                            data-filter="internship">Internships</button>
+                        <button type="button" class="admin-chip cp-filter-chip" data-filter="job">Jobs</button>
+                        <button type="button" class="admin-chip cp-filter-chip" data-filter="webinar">Webinars</button>
+                    </div>
+                </div>
+
+                <div class="admin-career-grid" id="admin-career-grid"></div>
+            </section>
+
+            <!-- =============================================================
+                 TAB 3: HERO BANNER & COMPANY STRUCTURE
+            ============================================================== -->
+            <section id="panel-hero-structure" class="admin-panel" style="display:none;">
+                <div class="admin-panel-banner">
+                    <div>
+                        <div class="admin-panel-eyebrow">SITE FRONT VIEW</div>
+                        <h2>Hero Banner &amp; Company Structure</h2>
+                        <p>Control the Home Page background (image/video), Career Page hero banner, and engineering divisions.</p>
+                    </div>
+                </div>
+
+                <!-- HOME PAGE HERO BACKGROUND (Multiple Images & Videos with Strict Limits) -->
+                <div class="admin-form-card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+                        <div>
+                            <h3 style="margin:0 0 4px;">Home Page Hero Banner (Looping Images &amp; Videos)</h3>
+                            <p style="font-size:0.84rem; color:#475569; margin:0;">
+                                Upload up to <strong>4 images</strong> and <strong>3 videos</strong>. All uploaded media will continuously loop on the live Home Page across desktop, tablet, and mobile.
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <span id="home-hero-count-images" class="admin-pill pill-internship">Images: 0 / 4</span>
+                            <span id="home-hero-count-videos" class="admin-pill pill-webinar">Videos: 0 / 3</span>
+                        </div>
+                    </div>
+
+                    <div id="home-hero-limit-msg" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:10px 14px; border-radius:10px; font-size:0.86rem; font-weight:600; margin-bottom:14px;"></div>
+
+                    <!-- Uploaded Media Gallery -->
+                    <div id="home-hero-items-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:12px; margin-bottom:16px;"></div>
+
+                    <div style="margin-bottom:14px;">
+                        <span id="home-hero-prev-status" class="admin-pill pill-internship">Using Default 4-Slide Slideshow</span>
+                    </div>
+
+                    <div class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="home-hero-media-file">Upload Background Image or Video</label>
+                            <input type="file" id="home-hero-media-file" accept="image/*,video/*">
+                        </div>
+                        <div class="admin-field">
+                            <label for="home-hero-media-type">Media Type</label>
+                            <select id="home-hero-media-type">
+                                <option value="image">Image (max 4)</option>
+                                <option value="video">Video — MP4 / looping muted (max 3)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="home-hero-media-url">Or Paste Image / Video URL</label>
+                        <input type="url" id="home-hero-media-url" placeholder="https://... or /uploads/...">
+                    </div>
+
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="button" id="btn-save-home-hero" class="admin-btn-cyan">Add Banner Media</button>
+                        <button type="button" id="btn-reset-home-hero" class="admin-btn-ghost">Reset to Default 4-Slide Slideshow</button>
+                    </div>
+                </div>
+
+                <!-- MOBILE HOME HERO BANNER (Portrait Images & Videos for Phones ≤ 768px) -->
+                <div class="admin-form-card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+                        <div>
+                            <h3 style="margin:0 0 4px;">Mobile Home Hero Banner (Portrait Images &amp; Videos)</h3>
+                            <p style="font-size:0.84rem; color:#475569; margin:0;">
+                                Shown exclusively on <strong>mobile screens (&le; 768px)</strong>. Upload up to <strong>4 portrait images</strong> and <strong>3 videos</strong>. Leave empty to use the built-in 4 portrait mobile slides.
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <span id="mobile-hero-count-images" class="admin-pill pill-internship">Images: 0 / 4</span>
+                            <span id="mobile-hero-count-videos" class="admin-pill pill-webinar">Videos: 0 / 3</span>
+                        </div>
+                    </div>
+
+                    <div id="mobile-hero-limit-msg" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:10px 14px; border-radius:10px; font-size:0.86rem; font-weight:600; margin-bottom:14px;"></div>
+
+                    <div id="mobile-hero-items-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; margin-bottom:16px;"></div>
+
+                    <div style="margin-bottom:14px;">
+                        <span id="mobile-hero-prev-status" class="admin-pill pill-internship">Using Built-In 4 Portrait Mobile Slides</span>
+                    </div>
+
+                    <div class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="mobile-hero-media-file">Upload Mobile Portrait Image or Video</label>
+                            <input type="file" id="mobile-hero-media-file" accept="image/*,video/*">
+                        </div>
+                        <div class="admin-field">
+                            <label for="mobile-hero-media-type">Media Type</label>
+                            <select id="mobile-hero-media-type">
+                                <option value="image">Image (max 4)</option>
+                                <option value="video">Video — MP4 / looping muted (max 3)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="mobile-hero-media-url">Or Paste Mobile Image / Video URL</label>
+                        <input type="url" id="mobile-hero-media-url" placeholder="https://... or /uploads/...">
+                    </div>
+
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="button" id="btn-save-mobile-hero" class="admin-btn-cyan">Add Mobile Banner Media</button>
+                        <button type="button" id="btn-reset-mobile-hero" class="admin-btn-ghost">Reset to Built-In Portrait Slides</button>
+                    </div>
+                </div>
+
+                <div class="admin-form-card">
+                    <h3>Career Hero Banner</h3>
+
+                    <!-- Live Preview -->
+                    <div class="admin-hero-preview">
+                        <div id="hero-prev-media"></div>
+                        <div class="admin-hero-preview-content">
+                            <span id="hero-prev-badge" class="admin-pill pill-internship">BADGE</span>
+                            <h4 id="hero-prev-title" style="font-size:1.4rem; margin:10px 0 6px; color:#fff;">Title
+                                Preview</h4>
+                            <p id="hero-prev-subtitle"
+                                style="font-size:0.84rem; color:#cbd5e1; margin:0; max-width:650px;">Subtitle Preview
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="hero-in-badge">Eyebrow Badge</label>
+                        <input type="text" id="hero-in-badge" placeholder="EZHUMIN TECHNOLOGIES • CAREERS & GROWTH">
+                    </div>
+                    <div class="admin-field">
+                        <label for="hero-in-title">Hero Headline (use Enter for line break)</label>
+                        <textarea id="hero-in-title" rows="2"></textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label for="hero-in-subtitle">Hero Subtitle</label>
+                        <textarea id="hero-in-subtitle" rows="3"></textarea>
+                    </div>
+
+                    <div class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="hero-in-cta1-text">Primary CTA Text</label>
+                            <input type="text" id="hero-in-cta1-text">
+                        </div>
+                        <div class="admin-field">
+                            <label for="hero-in-cta1-link">Primary CTA Link</label>
+                            <input type="text" id="hero-in-cta1-link" placeholder="#opportunities">
+                        </div>
+                        <div class="admin-field">
+                            <label for="hero-in-cta2-text">Secondary CTA Text</label>
+                            <input type="text" id="hero-in-cta2-text">
+                        </div>
+                        <div class="admin-field">
+                            <label for="hero-in-cta2-link">Secondary CTA Link</label>
+                            <input type="text" id="hero-in-cta2-link" placeholder="#opportunities">
+                        </div>
+                        <div class="admin-field">
+                            <label for="hero-in-media-url">Background Image / Video URL (or Google Drive)</label>
+                            <input type="url" id="hero-in-media-url" placeholder="https://...">
+                        </div>
+                        <div class="admin-field">
+                            <label for="hero-in-media-type">Background Media Type</label>
+                            <select id="hero-in-media-type">
+                                <option value="image">Image</option>
+                                <option value="video">Video (MP4 / looping muted)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="hero-in-media-file">Or Upload Background Image / Video to Storage</label>
+                        <input type="file" id="hero-in-media-file" accept="image/*,video/*">
+                    </div>
+
+                    <button type="button" id="btn-save-hero" class="admin-btn-cyan">Save Hero Banner</button>
+                </div>
+
+                <div class="admin-form-card">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+                        <h3 style="margin:0;">Company Structure / Engineering Divisions</h3>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" id="btn-seed-divisions" class="admin-btn-ghost">Seed Default 8
+                                Divisions</button>
+                            <button type="button" id="btn-add-division" class="admin-btn-cyan">+ Add Division</button>
+                        </div>
+                    </div>
+                    <div class="admin-career-grid" id="admin-divisions-grid"></div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 TAB: ABOUT PAGE HERO BANNER (Multiple Images & Videos)
+            ============================================================== -->
+            <section id="panel-about-hero" class="admin-panel" style="display:none;">
+                <div class="admin-panel-banner">
+                    <div>
+                        <div class="admin-panel-eyebrow">ABOUT PAGE</div>
+                        <h2>About Page Hero Banner</h2>
+                        <p>Upload full-screen images or videos for the About page. All media displays uncropped and loops continuously.</p>
+                    </div>
+                </div>
+
+                <div class="admin-form-card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+                        <div>
+                            <h3 style="margin:0 0 4px;">About Hero Media (Looping Images &amp; Videos)</h3>
+                            <p style="font-size:0.84rem; color:#475569; margin:0;">
+                                Upload up to <strong>4 images</strong> and <strong>3 videos</strong> for the full-screen About Page hero banner.
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <span id="about-hero-count-images" class="admin-pill pill-internship">Images: 0 / 4</span>
+                            <span id="about-hero-count-videos" class="admin-pill pill-webinar">Videos: 0 / 3</span>
+                        </div>
+                    </div>
+
+                    <div id="about-hero-limit-msg" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:10px 14px; border-radius:10px; font-size:0.86rem; font-weight:600; margin-bottom:14px;"></div>
+
+                    <div id="about-hero-items-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:12px; margin-bottom:16px;"></div>
+
+                    <div style="margin-bottom:14px;">
+                        <span id="about-hero-prev-status" class="admin-pill pill-internship">Using Default About Slideshow</span>
+                    </div>
+
+                    <div class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="about-hero-media-file">Upload Background Image or Video</label>
+                            <input type="file" id="about-hero-media-file" accept="image/*,video/*">
+                        </div>
+                        <div class="admin-field">
+                            <label for="about-hero-media-type">Media Type</label>
+                            <select id="about-hero-media-type">
+                                <option value="image">Image (max 4)</option>
+                                <option value="video">Video — MP4 / looping muted (max 3)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="admin-field">
+                        <label for="about-hero-media-url">Or Paste Image / Video URL</label>
+                        <input type="url" id="about-hero-media-url" placeholder="https://... or /uploads/...">
+                    </div>
+
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="button" id="btn-save-about-hero" class="admin-btn-cyan">Add About Banner Media</button>
+                        <button type="button" id="btn-reset-about-hero" class="admin-btn-ghost">Reset to Default Slideshow</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 TAB: OUR PROJECTS PAGE CMS (projects.html)
+            ============================================================== -->
+            <section id="panel-our-projects-cms" class="admin-panel" style="display:none;">
+                <div class="admin-panel-banner">
+                    <div>
+                        <div class="admin-panel-eyebrow">PUBLIC PORTFOLIO</div>
+                        <h2>Our Projects Page Manager</h2>
+                        <p>Add, edit, or delete projects with multiple images, demo videos, and detailed explanations for the Our Projects page.</p>
+                    </div>
+                    <button type="button" id="btn-add-our-project" class="admin-btn-cyan">+ Add New Project</button>
+                </div>
+
+                <div class="admin-filter-row" style="gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+                    <input type="search" id="our-proj-search" placeholder="Search projects by title, category, or tech..."
+                        style="flex:1; min-width:220px; background:#fff; border:1px solid #cbd5e1; border-radius:9px; padding:0.55rem 0.9rem; font-size:0.86rem; color:#0b111b;">
+                    <select id="our-proj-status-filter"
+                        style="background:#fff; border:1px solid #cbd5e1; border-radius:9px; padding:0.55rem 0.85rem; font-size:0.84rem; color:#0b111b;">
+                        <option value="all">All Status</option>
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+
+                <div class="admin-career-grid" id="admin-our-projects-grid"></div>
+            </section>
+
+            <!-- =============================================================
+                 TAB: ADMIN MANAGEMENT (SUPER ADMIN ONLY)
+            ============================================================== -->
+            <section id="panel-admin-management" class="admin-panel" style="display:none;">
+                <div class="admin-panel-banner">
+                    <div>
+                        <div class="admin-panel-eyebrow">SUPER ADMIN SECURITY</div>
+                        <h2>Admin Management</h2>
+                        <p>Create, activate, deactivate, and manage additional admin accounts. Restricted strictly to the primary Super Admin.</p>
+                    </div>
+                </div>
+
+                <!-- Create New Admin Form -->
+                <div class="admin-form-card">
+                    <h3>Create New Admin Account</h3>
+                    <div id="admin-mgmt-alert" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:10px 14px; border-radius:10px; font-size:0.86rem; font-weight:600; margin-bottom:14px;"></div>
+
+                    <div class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="new-admin-name">Full Name *</label>
+                            <input type="text" id="new-admin-name" placeholder="e.g. Arun Kumar">
+                        </div>
+                        <div class="admin-field">
+                            <label for="new-admin-email">Email Address *</label>
+                            <input type="email" id="new-admin-email" placeholder="e.g. arun@ezhumintech.com">
+                        </div>
+                    </div>
+
+                    <div class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="new-admin-password">Password * (min 6 chars)</label>
+                            <input type="password" id="new-admin-password" placeholder="Enter strong password" autocomplete="new-password">
+                        </div>
+                        <div class="admin-field">
+                            <label for="new-admin-confirm">Confirm Password *</label>
+                            <input type="password" id="new-admin-confirm" placeholder="Re-enter password" autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <button type="button" id="btn-create-admin" class="admin-btn-cyan">Create Admin</button>
+                </div>
+
+                <!-- Admin Accounts Table -->
+                <div class="admin-form-card">
+                    <h3>Existing Admin Accounts</h3>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Full Name</th>
+                                    <th>Email Address</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-accounts-tbody">
+                                <tr><td colspan="6" style="text-align:center; color:#64748b;">Loading admin accounts...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 TAB 4: APPLICATIONS & WEBINAR REGISTRATIONS (PRIVATE)
+            ============================================================== -->
+            <section id="panel-applications" class="admin-panel" style="display:none;">
+                <div class="admin-panel-banner">
+                    <div>
+                        <div class="admin-panel-eyebrow">PRIVATE SUBMISSIONS</div>
+                        <h2>Applications &amp; Webinar Registrations</h2>
+                        <p>Private candidate applications and webinar registrations visible only to authorized administrators.</p>
+                    </div>
+                    <button type="button" id="btn-export-apps" class="admin-btn-ghost">Export CSV ↓</button>
+                </div>
+
+                <div class="admin-filter-row">
+                    <div class="admin-chip-group">
+                        <button type="button" class="admin-chip app-filter-chip active" data-status="all">All</button>
+                        <button type="button" class="admin-chip app-filter-chip" data-status="new">New</button>
+                        <button type="button" class="admin-chip app-filter-chip"
+                            data-status="shortlisted">Shortlisted</button>
+                        <button type="button" class="admin-chip app-filter-chip"
+                            data-status="selected">Selected</button>
+                        <button type="button" class="admin-chip app-filter-chip"
+                            data-status="rejected">Rejected</button>
+                    </div>
+                    <select id="app-post-filter"
+                        style="background:#0C1220; color:#fff; border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:0.48rem 0.8rem; font-size:0.8rem;">
+                        <option value="all">All Posts</option>
+                    </select>
+                </div>
+
+                <div class="admin-table-wrap" id="admin-apps-table-wrap" style="display:none;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Applicant</th>
+                                <th>Phone</th>
+                                <th>Opportunity</th>
+                                <th>Org / Dept</th>
+                                <th>Resume</th>
+                                <th>Status</th>
+                                <th>Submitted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-apps-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="admin-empty-box" id="admin-apps-empty">No applications or registrations match this filter
+                    yet.</div>
+            </section>
+
+            <!-- =============================================================
+                 TAB 5: CONTACT INQUIRIES (PRIVATE)
+            ============================================================== -->
+            <section id="panel-contact-inquiries" class="admin-panel" style="display:none;">
+                <div class="admin-panel-banner">
+                    <div>
+                        <div class="admin-panel-eyebrow">WEBSITE CONTACT FORM</div>
+                        <h2>Contact Inquiries</h2>
+                        <p>Private submissions received from the website Contact form.</p>
+                    </div>
+                    <button type="button" id="btn-export-inquiries" class="admin-btn-ghost">Export CSV ↓</button>
+                </div>
+
+                <div class="admin-table-wrap" id="admin-inquiries-table-wrap" style="display:none;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Phone</th>
+                                <th>WhatsApp</th>
+                                <th>Email</th>
+                                <th>Description / Message</th>
+                                <th>Status</th>
+                                <th>Submitted</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-inquiries-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="admin-empty-box" id="admin-inquiries-empty">No contact inquiries submitted yet.</div>
+            </section>
+
+            <!-- =============================================================
+                 TAB 6: GROQ AI CHATBOT LOGS & RATE LIMIT MONITOR (PRIVATE)
+            ============================================================== -->
+            <section id="panel-chatbot-logs" class="admin-panel" style="display:none;">
+                <div class="admin-panel-banner">
+                    <div>
+                        <div class="admin-panel-eyebrow">GROQ AI ASSISTANT MONITOR</div>
+                        <h2>Chatbot Conversations &amp; Limits</h2>
+                        <p>Track all guest &amp; signed-in user chats, off-topic blocks, and rate limits (Guests: 3 max • Users: 20/hr, 50/day).</p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" id="btn-refresh-chats" class="admin-btn-ghost">↻ Refresh</button>
+                        <button type="button" id="btn-export-chats" class="admin-btn-cyan">Export CSV ↓</button>
+                    </div>
+                </div>
+
+                <div class="admin-kpi-row">
+                    <div class="admin-kpi-card">
+                        <div class="admin-kpi-val" id="chat-kpi-total">0</div>
+                        <div class="admin-kpi-label">Total Chats</div>
+                    </div>
+                    <div class="admin-kpi-card">
+                        <div class="admin-kpi-val" id="chat-kpi-today">0</div>
+                        <div class="admin-kpi-label">Last 24 Hours</div>
+                    </div>
+                    <div class="admin-kpi-card">
+                        <div class="admin-kpi-val" id="chat-kpi-users">0</div>
+                        <div class="admin-kpi-label">Signed-In Users</div>
+                    </div>
+                    <div class="admin-kpi-card">
+                        <div class="admin-kpi-val" id="chat-kpi-guests">0</div>
+                        <div class="admin-kpi-label">Unique Guests</div>
+                    </div>
+                    <div class="admin-kpi-card">
+                        <div class="admin-kpi-val" id="chat-kpi-refused">0</div>
+                        <div class="admin-kpi-label">Off-Topic Blocked</div>
+                    </div>
+                </div>
+
+                <div class="admin-filter-row">
+                    <div class="admin-chip-group">
+                        <button type="button" class="admin-chip chat-filter-chip active" data-filter="all">All</button>
+                        <button type="button" class="admin-chip chat-filter-chip" data-filter="guest">Guests</button>
+                        <button type="button" class="admin-chip chat-filter-chip" data-filter="user">Signed-In</button>
+                        <button type="button" class="admin-chip chat-filter-chip" data-filter="refused">Off-Topic Blocked</button>
+                    </div>
+                    <input type="search" id="chat-log-search" placeholder="Search question, answer, or email..." style="background:#FFFFFF;color:#0B111B;border:1px solid #CBD5E1;border-radius:8px;padding:0.48rem 0.85rem;font-size:0.82rem;min-width:240px;">
+                </div>
+
+                <div class="admin-table-wrap" id="admin-chats-table-wrap" style="display:none;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>User / Guest</th>
+                                <th>Page</th>
+                                <th>Question</th>
+                                <th>AI Answer</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-chats-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="admin-empty-box" id="admin-chats-empty">No chatbot conversations recorded yet.</div>
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================================================
+         ADD / UPLOAD PROJECT MEDIA MODAL
+    ====================================================================== -->
+    <div id="modal-add-project" class="modal-overlay">
+        <div class="modal-card" style="max-width:560px; width:92%;">
+            <div class="modal-header">
+                <h2 style="font-size:1.125rem; font-weight:700;">Upload & Add Project Media</h2>
+                <button class="modal-close" id="modal-close" aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <!-- Google Drive Shortcut Header -->
+                <div
+                    style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:0.875rem 1rem; margin-bottom:1.25rem; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <svg viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+                            <path
+                                d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z"
+                                fill="#0066da" />
+                            <path
+                                d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z"
+                                fill="#00ac47" />
+                            <path
+                                d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z"
+                                fill="#ea4335" />
+                            <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z"
+                                fill="#00832d" />
+                            <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z"
+                                fill="#2684fc" />
+                            <path
+                                d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 27h27.45c0-1.55-.4-3.1-1.2-4.5z"
+                                fill="#ffba00" />
+                        </svg>
+                        <div>
+                            <div style="font-size:0.75rem; font-weight:700; color:#fff;">Google Drive
+                                (ezhumintech@gmail.com)</div>
+                            <div style="font-size:0.7rem; color:#94a3b8;">Open Drive to select photo/video from your
+                                folders</div>
+                        </div>
+                    </div>
+                    <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm"
+                        style="background:#4285F4; color:#fff; font-weight:600; font-size:0.75rem; border:none; padding:6px 12px; border-radius:6px; text-decoration:none; white-space:nowrap;">
+                        Open Drive ↗
+                    </a>
+                </div>
+
+                <!-- Step 1: Media Selection (File / Drive URL) -->
+                <div style="margin-bottom:1.25rem;">
+                    <label
+                        style="font-size:0.8rem; font-weight:700; color:#f8fafc; display:block; margin-bottom:6px;">1.
+                        Photo / Video File or Google Drive Link</label>
+
+                    <div style="display:flex; gap:10px; margin-bottom:0.75rem;">
+                        <button type="button" id="tab-btn-file"
+                            style="flex:1; background:#0096FF; color: #FFFFFF; border:none; padding:6px; border-radius:6px; font-size:0.75rem; font-weight:700; cursor:pointer;">📁
+                            Upload Local File</button>
+                        <button type="button" id="tab-btn-url"
+                            style="flex:1; background:var(--color-bg-base); color:var(--color-text-muted); border:1px solid var(--color-border); padding:6px; border-radius:6px; font-size:0.75rem; font-weight:700; cursor:pointer;">🔗
+                            Google Drive / Video URL</button>
+                    </div>
+
+                    <!-- Dropzone -->
+                    <div id="tab-content-file">
+                        <div class="upload-dropzone" id="upload-dropzone" style="padding:1.5rem 1rem;">
+                            <div class="upload-dropzone-icon">
+                                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor"
+                                    stroke-width="1.5">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                    <path d="m21 15-5-5L5 21" />
+                                </svg>
+                            </div>
+                            <p style="font-size:0.85rem; margin:4px 0;">Drag & drop photo or video, or <span
+                                    style="color:#0B3D91; text-decoration:underline;">browse files</span></p>
+                            <small style="color:#64748b;">JPG, PNG, WEBP, MP4, MOV</small>
+                            <input type="file" id="file-input-modal" accept="image/*,video/*" style="display:none;">
+                        </div>
+                    </div>
+
+                    <!-- URL / Drive Link Tab -->
+                    <div id="tab-content-url" style="display:none;">
+                        <input type="url" id="url-input-modal" class="form-control"
+                            placeholder="Paste Google Drive link or Image/Video URL"
+                            style="width:100%; padding:0.7rem; background:var(--color-bg-base); border:1px solid var(--color-border); border-radius:6px; color:#fff; font-size:0.85rem;">
+                        <small style="color:#94a3b8; display:block; margin-top:4px;">Paste any Google Drive share link
+                            (e.g. https://drive.google.com/file/d/.../view) — it will automatically load!</small>
+
+                        <div style="margin-top:8px; display:flex; align-items:center; gap:10px;">
+                            <label style="font-size:0.75rem; color:#cbd5e1;">Media Type:</label>
+                            <select id="url-type-modal" class="form-control"
+                                style="width:auto; padding:4px 10px; background:var(--color-bg-base); border:1px solid var(--color-border); border-radius:4px; color:#fff; font-size:0.8rem;">
+                                <option value="image">Photo / Image</option>
+                                <option value="video">Video</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- File Preview -->
+                    <div id="file-preview" class="file-preview" style="display:none; margin-top:0.75rem;">
+                        <span class="file-preview-name" id="file-preview-name">filename.jpg</span>
+                        <span class="file-preview-size" id="file-preview-size">1.2 MB</span>
+                        <button class="file-preview-remove" id="file-preview-remove" aria-label="Remove file">×</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Title (Title / Head) -->
+                <div style="margin-bottom:1rem;">
+                    <label for="modal-proj-title"
+                        style="font-size:0.8rem; font-weight:700; color:#f8fafc; display:block; margin-bottom:6px;">2.
+                        Project Title (Heading)</label>
+                    <input type="text" id="modal-proj-title" class="form-control"
+                        placeholder="e.g. Smart Quadcopter Drone Controller"
+                        style="width:100%; padding:0.7rem; background:var(--color-bg-base); border:1px solid var(--color-border); border-radius:6px; color:#fff; font-size:0.875rem;"
+                        required>
+                </div>
+
+                <!-- Step 3: Subtitle / Description -->
+                <div style="margin-bottom:1rem;">
+                    <label for="modal-proj-subtitle"
+                        style="font-size:0.8rem; font-weight:700; color:#f8fafc; display:block; margin-bottom:6px;">3.
+                        Project Subtitle / Description</label>
+                    <textarea id="modal-proj-subtitle" class="form-control" rows="3"
+                        placeholder="e.g. STM32-based autonomous flight controller with sensor telemetry and FPV system."
+                        style="width:100%; padding:0.7rem; background:var(--color-bg-base); border:1px solid var(--color-border); border-radius:6px; color:#fff; font-size:0.85rem; resize:vertical;"></textarea>
+                </div>
+
+                <!-- Step 4: Domain Category Tag -->
+                <div style="margin-bottom:1.25rem;">
+                    <label for="modal-proj-category"
+                        style="font-size:0.8rem; font-weight:700; color:#f8fafc; display:block; margin-bottom:6px;">4.
+                        Technology Category Tag</label>
+                    <select id="modal-proj-category" class="form-control"
+                        style="width:100%; padding:0.7rem; background:var(--color-bg-base); border:1px solid var(--color-border); border-radius:6px; color:#fff; font-size:0.85rem;">
+                        <option value="embedded">EMBEDDED SYSTEMS</option>
+                        <option value="iot">IoT</option>
+                        <option value="robotics">ROBOTICS</option>
+                        <option value="drone">DRONE TECHNOLOGY</option>
+                        <option value="mechanical">MECHANICAL DESIGN</option>
+                        <option value="software">SOFTWARE & AI</option>
+                    </select>
+                </div>
+
+                <!-- Upload Progress -->
+                <div class="progress-wrap" id="progress-wrap" style="display:none; margin-top:1rem;">
+                    <div class="progress-bar-track">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-label" id="progress-label">Uploading... 0%</div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+                <button class="btn btn-primary" id="modal-save"
+                    style="background:#0096FF; color: #FFFFFF; font-weight:700; border:none; box-shadow:0 0 15px rgba(0, 123, 255,0.4);">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5" />
+                    </svg>
+                    Confirm Upload & Publish
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================================
+         CAREER POST MODAL (Add / Edit)
+    ====================================================================== -->
+    <div id="modal-career-post" class="modal-overlay">
+        <div class="modal-card" style="max-width:680px; width:94%;">
+            <div class="modal-header">
+                <h2 id="cp-modal-title" style="font-size:1.125rem; font-weight:700;">Add New Career Post</h2>
+                <button type="button" class="modal-close" id="cp-close-btn" aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" style="max-height:72vh; overflow-y:auto;">
+                <div class="admin-form-grid">
+                    <div class="admin-field">
+                        <label for="cp-type">Post Type *</label>
+                        <select id="cp-type">
+                            <option value="internship">Internship</option>
+                            <option value="job">Full-Time Job</option>
+                            <option value="webinar">Webinar</option>
+                        </select>
+                    </div>
+                    <div class="admin-field">
+                        <label for="cp-status">Status *</label>
+                        <select id="cp-status">
+                            <option value="open">Open</option>
+                            <option value="closing_soon">Closing Soon</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-field">
+                    <label for="cp-title">Title *</label>
+                    <input type="text" id="cp-title" placeholder="e.g. Embedded Systems Intern (STM32 / ESP32)">
+                </div>
+
+                <div class="admin-form-grid">
+                    <div class="admin-field">
+                        <label for="cp-department">Department / Division</label>
+                        <select id="cp-department"></select>
+                    </div>
+                    <div class="admin-field">
+                        <label for="cp-mode">Mode</label>
+                        <select id="cp-mode">
+                            <option value="Onsite">Onsite</option>
+                            <option value="Remote">Remote</option>
+                            <option value="Hybrid">Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="admin-field">
+                        <label for="cp-location">Location / Platform</label>
+                        <input type="text" id="cp-location" placeholder="e.g. Kumbakonam / Google Meet">
+                    </div>
+                    <div class="admin-field">
+                        <label for="cp-duration" id="cp-dur-label">Duration</label>
+                        <input type="text" id="cp-duration" placeholder="e.g. 3 Months / Full-Time / 90 min">
+                    </div>
+                    <div class="admin-field">
+                        <label for="cp-compensation" id="cp-comp-label">Stipend</label>
+                        <input type="text" id="cp-compensation" placeholder="e.g. ₹8,000/mo or Free">
+                    </div>
+                    <div class="admin-field">
+                        <label for="cp-deadline">Application Deadline</label>
+                        <input type="text" id="cp-deadline" placeholder="e.g. 15 Jan 2027">
+                    </div>
+                </div>
+
+                <div class="admin-form-grid" id="cp-webinar-fields" style="display:none;">
+                    <div class="admin-field">
+                        <label for="cp-event-datetime">Webinar Date &amp; Time</label>
+                        <input type="text" id="cp-event-datetime" placeholder="e.g. 20 Jan 2027, 6:30 PM IST">
+                    </div>
+                    <div class="admin-field">
+                        <label for="cp-speaker">Speaker / Host</label>
+                        <input type="text" id="cp-speaker" placeholder="e.g. Senior Embedded Lead">
+                    </div>
+                </div>
+
+                <div class="admin-field">
+                    <label for="cp-summary">Overview / Description</label>
+                    <textarea id="cp-summary" rows="3"
+                        placeholder="Brief description of the role, internship, or webinar..."></textarea>
+                </div>
+
+                <div class="admin-field">
+                    <label for="cp-responsibilities">Key Responsibilities / Agenda (one per line)</label>
+                    <textarea id="cp-responsibilities" rows="3"
+                        placeholder="Write STM32 firmware&#10;Test sensor boards"></textarea>
+                </div>
+
+                <div class="admin-field">
+                    <label for="cp-requirements">Requirements / Who Can Join (one per line)</label>
+                    <textarea id="cp-requirements" rows="3"
+                        placeholder="Basic C/C++ knowledge&#10;B.E. / B.Tech students or graduates"></textarea>
+                </div>
+
+                <div class="admin-form-grid">
+                    <div class="admin-field">
+                        <label for="cp-apply-mode">Apply / Register Mode</label>
+                        <select id="cp-apply-mode">
+                            <option value="form">Built-in Form (saves to Admin)</option>
+                            <option value="external">External Link Only</option>
+                            <option value="both">Both (Form + External Link)</option>
+                        </select>
+                    </div>
+                    <div class="admin-field" id="cp-ext-url-group" style="display:none;">
+                        <label for="cp-external-url">External Apply / Registration URL</label>
+                        <input type="url" id="cp-external-url" placeholder="https://forms.gle/... or https://wa.me/...">
+                    </div>
+                </div>
+
+                <div class="admin-form-grid">
+                    <div class="admin-field">
+                        <label for="cp-banner-url">Banner Image URL (optional / Drive)</label>
+                        <input type="url" id="cp-banner-url" placeholder="https://...">
+                    </div>
+                    <div class="admin-field">
+                        <label for="cp-banner-file">Or Upload Banner Image</label>
+                        <input type="file" id="cp-banner-file" accept="image/*">
+                    </div>
+                </div>
+
+                <label
+                    style="display:inline-flex; align-items:center; gap:8px; font-size:0.84rem; color:#cbd5e1; cursor:pointer;">
+                    <input type="checkbox" id="cp-featured"> Feature this post at the top of Career page
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cp-cancel-btn">Cancel</button>
+                <button type="button" class="admin-btn-cyan" id="cp-save-btn">Save &amp; Publish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         DIVISION MODAL (Add / Edit)
+    ====================================================================== -->
+    <div id="modal-division" class="modal-overlay">
+        <div class="modal-card" style="max-width:520px; width:92%;">
+            <div class="modal-header">
+                <h2 id="div-modal-title" style="font-size:1.1rem; font-weight:700;">Add Engineering Division</h2>
+                <button type="button" class="modal-close" id="div-close-btn" aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="admin-form-grid">
+                    <div class="admin-field">
+                        <label for="div-code">Badge Code</label>
+                        <input type="text" id="div-code" placeholder="01">
+                    </div>
+                    <div class="admin-field">
+                        <label for="div-order">Sort Order</label>
+                        <input type="number" id="div-order" min="1" value="1">
+                    </div>
+                </div>
+                <div class="admin-field">
+                    <label for="div-name">Division Name *</label>
+                    <input type="text" id="div-name" placeholder="e.g. Embedded Systems Division">
+                </div>
+                <div class="admin-field">
+                    <label for="div-subtitle">Subtitle</label>
+                    <input type="text" id="div-subtitle" placeholder="e.g. Firmware, PCB, Edge IoT">
+                </div>
+                <div class="admin-field">
+                    <label for="div-description">Description</label>
+                    <textarea id="div-description" rows="2"></textarea>
+                </div>
+                <div class="admin-field">
+                    <label for="div-skills">Skills (comma-separated)</label>
+                    <input type="text" id="div-skills" placeholder="STM32, ESP32, KiCad, FreeRTOS">
+                </div>
+                <label
+                    style="display:inline-flex; align-items:center; gap:8px; font-size:0.84rem; color:#cbd5e1; cursor:pointer;">
+                    <input type="checkbox" id="div-active" checked> Visible on Career page
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="div-cancel-btn">Cancel</button>
+                <button type="button" class="admin-btn-cyan" id="div-save-btn">Save Division</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         APPLICATION DETAIL MODAL
+    ====================================================================== -->
+    <div id="modal-view-app" class="modal-overlay">
+        <div class="modal-card" style="max-width:520px; width:92%;">
+            <div class="modal-header">
+                <h2 style="font-size:1.1rem; font-weight:700;">Submission Details</h2>
+                <button type="button" class="modal-close" id="app-close-btn" aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="app-modal-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="admin-btn-cyan" id="app-done-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         OUR PROJECT ADD / EDIT MODAL
+    ====================================================================== -->
+    <div id="modal-our-project" class="modal-overlay">
+        <div class="modal-card" style="max-width:660px; width:94%;">
+            <div class="modal-header">
+                <h2 id="our-proj-modal-title" style="font-size:1.1rem; font-weight:700;">Add New Project</h2>
+                <button type="button" class="modal-close" id="our-proj-close-btn" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="our-proj-edit-id">
+                <div class="admin-form-grid">
+                    <div class="admin-field">
+                        <label for="our-proj-title">Project Title *</label>
+                        <input type="text" id="our-proj-title" placeholder="e.g. Autonomous Surveillance Drone">
+                    </div>
+                    <div class="admin-field">
+                        <label for="our-proj-category">Category / Domain *</label>
+                        <select id="our-proj-category">
+                            <option value="Embedded Systems">Embedded Systems</option>
+                            <option value="IoT">IoT</option>
+                            <option value="Robotics">Robotics</option>
+                            <option value="Drone Technology">Drone Technology</option>
+                            <option value="3D Printing">3D Printing</option>
+                            <option value="Mechanical Design">Mechanical Design</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="R&D">R&amp;D</option>
+                            <option value="AI/ML">AI/ML</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-form-grid">
+                    <div class="admin-field">
+                        <label for="our-proj-status">Status</label>
+                        <select id="our-proj-status">
+                            <option value="published">Published (Visible on Our Projects page)</option>
+                            <option value="draft">Draft (Hidden)</option>
+                        </select>
+                    </div>
+                    <div class="admin-field">
+                        <label for="our-proj-client">Client / Department Tag</label>
+                        <input type="text" id="our-proj-client" placeholder="e.g. Industrial / Final Year">
+                    </div>
+                </div>
+                <div class="admin-field">
+                    <label for="our-proj-techs">Technologies (comma-separated)</label>
+                    <input type="text" id="our-proj-techs" placeholder="e.g. STM32, ESP32, PCB, ROS, SolidWorks">
+                </div>
+                <div class="admin-field">
+                    <label for="our-proj-summary">Short Summary (shown on project card)</label>
+                    <textarea id="our-proj-summary" rows="2" placeholder="One or two crisp lines describing the project..."></textarea>
+                </div>
+                <div class="admin-field">
+                    <label for="our-proj-explanation">Detailed Explanation (shown on project detail page)</label>
+                    <textarea id="our-proj-explanation" rows="5" placeholder="Write full problem statement, working principle, hardware/software details, and outcomes..."></textarea>
+                </div>
+
+                <!-- Upload Images & Videos Directly While Creating / Editing -->
+                <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px; margin:12px 0;">
+                    <label for="our-proj-inline-files" style="display:block; font-size:0.86rem; font-weight:700; color:#0b111b; margin-bottom:6px;">
+                        Upload Project Images &amp; Videos (you can select multiple)
+                    </label>
+                    <input type="file" id="our-proj-inline-files" accept="image/*,video/*" multiple
+                        style="width:100%; background:#fff; border:1px dashed #60a5fa; border-radius:9px; padding:10px; font-size:0.84rem; color:#334155;">
+                    <div style="margin-top:8px;">
+                        <input type="text" id="our-proj-inline-url" placeholder="Or paste an image / video URL (optional)"
+                            style="width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; font-size:0.83rem; color:#0b111b;">
+                    </div>
+                    <div id="our-proj-inline-preview" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;"></div>
+                </div>
+
+                <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.86rem; font-weight:600; color:#334155; cursor:pointer;">
+                    <input type="checkbox" id="our-proj-featured"> Mark as Featured Project
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="admin-btn-ghost" id="our-proj-cancel-btn">Cancel</button>
+                <button type="button" class="admin-btn-cyan" id="our-proj-save-btn">Save Project</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         OUR PROJECT MEDIA MANAGER MODAL (Multiple Images & Videos + Replace)
+    ====================================================================== -->
+    <div id="modal-our-project-media" class="modal-overlay">
+        <div class="modal-card" style="max-width:740px; width:94%;">
+            <div class="modal-header">
+                <h2 id="our-proj-media-title" style="font-size:1.1rem; font-weight:700;">Manage Project Media</h2>
+                <button type="button" class="modal-close" id="our-proj-media-close-btn" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div style="background:#f8fafc; border:1px solid #dce4ef; border-radius:12px; padding:14px; margin-bottom:16px;">
+                    <h4 style="margin:0 0 10px; font-size:0.9rem; color:#0b111b;">Add New Image or Video</h4>
+                    <div class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="our-proj-media-file">Upload Image or Video</label>
+                            <input type="file" id="our-proj-media-file" accept="image/*,video/*">
+                        </div>
+                        <div class="admin-field">
+                            <label for="our-proj-media-type">Media Type</label>
+                            <select id="our-proj-media-type">
+                                <option value="image">Image</option>
+                                <option value="video">Video (MP4 / WEBM / MOV)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="our-proj-media-url">Or Paste URL</label>
+                            <input type="url" id="our-proj-media-url" placeholder="https://... or /uploads/...">
+                        </div>
+                        <div class="admin-field">
+                            <label for="our-proj-media-caption">Caption (optional)</label>
+                            <input type="text" id="our-proj-media-caption" placeholder="e.g. Hardware PCB prototype">
+                        </div>
+                    </div>
+                    <button type="button" id="our-proj-media-add-btn" class="admin-btn-cyan">+ Upload &amp; Add Media</button>
+                </div>
+
+                <h4 style="margin:0 0 10px; font-size:0.9rem; color:#0b111b;">Uploaded Images &amp; Videos</h4>
+                <div id="our-proj-media-list" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px;"></div>
+                <input type="file" id="our-proj-replace-file-input" accept="image/*,video/*" style="display:none;">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="admin-btn-cyan" id="our-proj-media-done-btn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOAST NOTIFICATIONS CONTAINER
+    ====================================================================== -->
+    <div id="toast-container" class="toast-container"></div>
+
+
+    <!-- Admin Portal JS (Node.js + MongoDB API) -->
+    <script src="js/admin.js?v=3"></script>
+    <script src="js/admin-career.js?v=11"></script>
+
+</body>
+
+</html>

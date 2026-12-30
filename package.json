@@ -1,0 +1,22 @@
+{
+  "name": "ezhumin-tech-web",
+  "version": "2.0.0",
+  "description": "Ezhumin Technologies Website, Dynamic Career Portal & Super Admin (Node.js + Express + Cloud Firestore + Cloudinary)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^2.12.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "firebase-admin": "^14.7.0",
+    "google-auth-library": "^11.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^11.1.0"
+  }
+}

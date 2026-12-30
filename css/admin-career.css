@@ -1,0 +1,432 @@
+/* =========================================================================
+   SUPER ADMIN — Career, Hero & Structure, Applications Tabs
+========================================================================== */
+
+#dashboard-screen {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+    padding-top: 0 !important;
+}
+
+.admin-tab-bar {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
+    height: 50px;
+    z-index: 9998;
+    background: rgba(8, 10, 16, 0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 123, 255, 0.25);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.site-main {
+    padding-top: 102px !important;
+}
+
+.admin-tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.9rem 1.05rem;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-tab-btn:hover {
+    color: #f8fafc;
+}
+
+.admin-tab-btn.active {
+    color: #0B3D91;
+    border-bottom-color: #0096FF;
+}
+
+.admin-tab-badge {
+    font-size: 0.68rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(0, 123, 255, 0.14);
+    color: #0B3D91;
+    font-weight: 700;
+}
+
+.admin-panel {
+    width: min(1240px, 94%);
+    margin: 2rem auto 4rem;
+}
+
+.admin-panel-banner {
+    background: linear-gradient(135deg, rgba(0, 123, 255, 0.1), rgba(0, 82, 212, 0.1));
+    border: 1px solid rgba(0, 123, 255, 0.28);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.admin-panel-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0B3D91;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.admin-panel-banner h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 4px;
+}
+
+.admin-panel-banner p {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.admin-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.admin-kpi-card {
+    background: #0C1220;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+}
+
+.admin-kpi-val {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #0B3D91;
+    line-height: 1.1;
+}
+
+.admin-kpi-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.admin-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+}
+
+.admin-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-chip {
+    background: #0C1220;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-chip.active,
+.admin-chip:hover {
+    background: #0096FF;
+    color: #060A12;
+    border-color: #0096FF;
+}
+
+/* Career Post Cards in Admin */
+.admin-career-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 16px;
+}
+
+.admin-career-card {
+    background: #0C1220;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-career-card h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #fff;
+}
+
+.admin-career-meta {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-pill {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+.pill-internship {
+    background: rgba(0, 123, 255, 0.15);
+    color: #0B3D91;
+}
+
+.pill-job {
+    background: rgba(0, 82, 212, 0.18);
+    color: #C4CCD6;
+}
+
+.pill-webinar {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+}
+
+.pill-open {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.pill-closing_soon {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+}
+
+.pill-closed {
+    background: rgba(239, 68, 68, 0.16);
+    color: #f87171;
+}
+
+.pill-new {
+    background: rgba(0, 123, 255, 0.15);
+    color: #0B3D91;
+}
+
+.pill-shortlisted {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+}
+
+.pill-selected {
+    background: rgba(34, 197, 94, 0.16);
+    color: #4ade80;
+}
+
+.pill-rejected {
+    background: rgba(239, 68, 68, 0.16);
+    color: #f87171;
+}
+
+.admin-card-actions {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Forms inside Hero / Modals */
+.admin-form-card {
+    background: #0C1220;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.admin-form-card h3 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    color: #fff;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.admin-field label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+    background: #060A12;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 0.62rem 0.8rem;
+    color: #fff;
+    font-size: 0.85rem;
+    font-family: inherit;
+    outline: none;
+}
+
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus {
+    border-color: #0096FF;
+}
+
+.admin-hero-preview {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 123, 255, 0.28);
+    background: radial-gradient(circle at 20% 20%, rgba(0, 123, 255, 0.16), transparent 50%), #060A12;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.admin-hero-preview-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.admin-hero-preview-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Applications Table */
+.admin-table-wrap {
+    overflow-x: auto;
+    background: #0C1220;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 0.8rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: middle;
+}
+
+.admin-table th {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.admin-table select {
+    background: #060A12;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+}
+
+.admin-empty-box {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #94a3b8;
+    background: #0C1220;
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+}
+
+.admin-btn-cyan {
+    background: #0096FF;
+    color: #060A12;
+    border: none;
+    font-weight: 700;
+    padding: 0.62rem 1.15rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-weight: 600;
+    padding: 0.52rem 0.9rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-btn-ghost:hover {
+    border-color: #0096FF;
+    color: #0B3D91;
+}
+
+@media (max-width: 720px) {
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

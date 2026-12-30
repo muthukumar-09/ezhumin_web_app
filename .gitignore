@@ -1,0 +1,30 @@
+# Environment files (NEVER commit secrets or passwords)
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Uploaded media files (served from Cloudinary in production)
+uploads/*
+!uploads/.gitkeep
+
+# Firebase Service Account Private Keys & Local Cache (NEVER commit!)
+firebase-service-account.json
+firebase-service-account*.json
+*-firebase-adminsdk-*.json
+.firebase/
+firebase-debug.log*
+
+# Supabase Local Temp Files
+supabase/.temp/
+
+# Generic Secret / Key Files
+*.pem
+*.key
+
+# Logs & OS Artifacts
+*.log
+.DS_Store
+Thumbs.db

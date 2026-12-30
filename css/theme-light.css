@@ -1,0 +1,3823 @@
+/* =========================================================================
+   EZHUMIN TECHNOLOGIES — Crisp White & Electric Royal Blue Light Theme
+   Matches the uploaded Ezhumin Technologies logo palette:
+   - Base: Pure White (#FFFFFF) & Ice-Silver (#F4F7FB)
+   - Ink: Deep Charcoal (#0B111B) & Steel Slate (#475569)
+   - Brand Accent: Deep Cobalt (#0052D4) -> Electric Blue (#0066FF) -> Azure (#00A6FF)
+   - Borders: Brushed Silver (#DCE4EF)
+========================================================================== */
+
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.92);
+    --glass-border: #DCE4EF;
+    --shadow-card: 0 8px 28px rgba(11, 17, 27, 0.06);
+    --shadow-card-hover: 0 14px 36px rgba(0, 102, 255, 0.12);
+    --brand-grad: linear-gradient(135deg, #0052D4 0%, #0066FF 55%, #00A6FF 100%);
+}
+
+html,
+body {
+    background-color: #FFFFFF !important;
+    color: #0B111B !important;
+}
+
+/* =========================================================================
+   HEADER & NAVIGATION (Frosted White)
+========================================================================== */
+#site-header,
+.site-header,
+#site-header.scrolled {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #DCE4EF !important;
+    box-shadow: 0 2px 14px rgba(11, 17, 27, 0.04) !important;
+}
+
+.logo-text,
+.logo-main-text {
+    color: #0B111B !important;
+}
+
+.logo-subtext {
+    color: #0B3D91 !important;
+}
+
+.main-navigation a {
+    color: #334155 !important;
+}
+
+.main-navigation a:hover,
+.main-navigation a.active,
+.nav-career-link {
+    color: #0B3D91 !important;
+}
+
+.hamburger-bar {
+    background: #0B111B !important;
+}
+
+@media (max-width: 768px) {
+    .main-navigation {
+        background: rgba(255, 255, 255, 0.98) !important;
+        border-bottom: 1px solid #DCE4EF !important;
+    }
+}
+
+/* =========================================================================
+   HERO SECTION (Airy White + Soft Electric Blue Glow)
+========================================================================== */
+.hero-section {
+    width: 100vw !important;
+    max-width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow-x: hidden !important;
+    background:
+        radial-gradient(circle at 18% 20%, rgba(0, 102, 255, 0.10), transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(0, 166, 255, 0.09), transparent 45%),
+        linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%) !important;
+}
+
+.hero-overlay,
+.hero-bg-overlay,
+.hero-grid-overlay {
+    opacity: 0.22 !important;
+}
+
+.hero-section h1,
+.hero-title,
+.hero-headline {
+    color: #0B111B !important;
+    -webkit-text-fill-color: #0B111B !important;
+}
+
+.hero-section p,
+.hero-subtitle,
+.hero-tagline {
+    color: #475569 !important;
+}
+
+.pillar-tag-highlight {
+    color: #0B3D91 !important;
+}
+
+/* =========================================================================
+   SECTIONS, HEADINGS & CARDS
+========================================================================== */
+main section:nth-of-type(even) {
+    background-color: #F4F7FB !important;
+}
+
+main section:nth-of-type(odd) {
+    background-color: #FFFFFF !important;
+}
+
+.section-title,
+section h2,
+section h3,
+section h4 {
+    color: #0B111B !important;
+}
+
+.section-subheading,
+section p,
+.about-text p {
+    color: #475569 !important;
+}
+
+.section-eyebrow {
+    color: #0B3D91 !important;
+}
+
+/* Surface Cards */
+.capability-card,
+.domain-card,
+.audience-card,
+.solutions-glow-card,
+.lets-build-card,
+.tech-category,
+.benefit-item,
+.value-item,
+.product-showcase-card,
+.education-pillar-card,
+.dept-panel,
+.contact-card,
+.contact-form-card,
+.project-card,
+.timeline-item,
+.flowchart-step {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EF !important;
+    box-shadow: var(--shadow-card) !important;
+    color: #0B111B !important;
+}
+
+.capability-card:hover,
+.domain-card:hover,
+.audience-card:hover,
+.solutions-glow-card:hover,
+.lets-build-card:hover,
+.education-pillar-card:hover,
+.product-showcase-card:hover {
+    border-color: rgba(0, 102, 255, 0.45) !important;
+    box-shadow: var(--shadow-card-hover) !important;
+}
+
+/* Primary Buttons */
+.btn-primary,
+.cta-primary,
+.card-cta-btn {
+    background: var(--brand-grad) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 6px 18px rgba(0, 102, 255, 0.28) !important;
+}
+
+.btn-secondary,
+.cta-secondary {
+    background: #FFFFFF !important;
+    color: #0B111B !important;
+    border: 1px solid #CBD5E1 !important;
+}
+
+.btn-secondary:hover,
+.cta-secondary:hover {
+    border-color: #0066FF !important;
+    color: #0B3D91 !important;
+}
+
+/* Links & Tags */
+.card-cta-link,
+.dept-tag,
+.domain-tag {
+    color: #0B3D91 !important;
+}
+
+/* Form Controls */
+input,
+select,
+textarea,
+.form-control {
+    background: #FFFFFF !important;
+    color: #0B111B !important;
+    border: 1px solid #CBD5E1 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94A3B8 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus {
+    border-color: #0066FF !important;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.14) !important;
+}
+
+/* Footer */
+footer,
+.site-footer {
+    background: #F4F7FB !important;
+    border-top: 1px solid #DCE4EF !important;
+    color: #475569 !important;
+}
+
+footer h3,
+footer h4,
+footer strong,
+.site-footer h3,
+.site-footer h4 {
+    color: #0B111B !important;
+}
+
+footer a,
+.site-footer a {
+    color: #475569 !important;
+}
+
+footer a:hover,
+.site-footer a:hover {
+    color: #0B3D91 !important;
+}
+
+/* Filter Tabs on Main Site */
+.filter-tab,
+.dept-tab-btn {
+    background: #FFFFFF !important;
+    color: #475569 !important;
+    border: 1px solid #CBD5E1 !important;
+}
+
+.filter-tab.active,
+.dept-tab-btn.active {
+    background: var(--brand-grad) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+}
+
+/* =========================================================================
+   SUPER ADMIN PORTAL (Light White + Electric Blue)
+========================================================================== */
+#login-screen,
+#dashboard-screen,
+.site-main {
+    background: #F4F7FB !important;
+    color: #0B111B !important;
+}
+
+.login-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EF !important;
+    box-shadow: 0 20px 50px rgba(11, 17, 27, 0.08) !important;
+}
+
+.login-headline,
+.login-brand-text .brand-name {
+    color: #0B111B !important;
+}
+
+.login-subline,
+.form-group label {
+    color: #475569 !important;
+}
+
+.admin-floating-bar {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-bottom: 1px solid #DCE4EF !important;
+    box-shadow: 0 2px 12px rgba(11, 17, 27, 0.06) !important;
+}
+
+.admin-bar-left span,
+.admin-bar-left strong {
+    color: #334155 !important;
+}
+
+.admin-status-pill {
+    background: rgba(0, 102, 255, 0.1) !important;
+    border-color: rgba(0, 102, 255, 0.3) !important;
+    color: #0B3D91 !important;
+}
+
+.admin-status-pill::before {
+    background: #0066FF !important;
+    box-shadow: 0 0 8px rgba(0, 102, 255, 0.55) !important;
+}
+
+.btn-drive-top {
+    background: #F4F7FB !important;
+    border-color: #CBD5E1 !important;
+    color: #0B111B !important;
+}
+
+.btn-drive-top:hover {
+    background: #EDF2F9 !important;
+    border-color: #0066FF !important;
+    color: #0B3D91 !important;
+}
+
+.admin-tab-bar {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-bottom: 1px solid #DCE4EF !important;
+    box-shadow: 0 4px 12px rgba(11, 17, 27, 0.04) !important;
+}
+
+.admin-tab-btn {
+    color: #475569 !important;
+}
+
+.admin-tab-btn:hover {
+    color: #0B111B !important;
+}
+
+.admin-tab-btn.active {
+    color: #0B3D91 !important;
+    border-bottom-color: #0066FF !important;
+}
+
+.admin-tab-badge {
+    background: rgba(0, 102, 255, 0.1) !important;
+    color: #0B3D91 !important;
+}
+
+.admin-panel-banner {
+    background: linear-gradient(135deg, rgba(0, 82, 212, 0.06), rgba(0, 166, 255, 0.08)) !important;
+    border: 1px solid rgba(0, 102, 255, 0.22) !important;
+}
+
+.admin-panel-banner h2,
+.admin-form-card h3,
+.admin-career-card h3,
+.project-card h3 {
+    color: #0B111B !important;
+}
+
+.admin-panel-banner p,
+.admin-career-meta,
+.project-card p {
+    color: #475569 !important;
+}
+
+.admin-kpi-card,
+.admin-career-card,
+.admin-form-card,
+.admin-table-wrap,
+.admin-empty-box {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EF !important;
+    box-shadow: var(--shadow-card) !important;
+    color: #0B111B !important;
+}
+
+.admin-kpi-val {
+    color: #0B3D91 !important;
+}
+
+.admin-kpi-label {
+    color: #64748B !important;
+}
+
+.admin-chip {
+    background: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+    color: #334155 !important;
+}
+
+.admin-chip.active,
+.admin-chip:hover {
+    background: var(--brand-grad) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+}
+
+.admin-field label {
+    color: #334155 !important;
+}
+
+.admin-table th {
+    background: #F4F7FB !important;
+    color: #475569 !important;
+}
+
+.admin-table td {
+    color: #0B111B !important;
+    border-bottom-color: #E2E8F0 !important;
+}
+
+.admin-btn-ghost,
+.admin-btn-action {
+    background: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+    color: #334155 !important;
+}
+
+.admin-btn-ghost:hover,
+.admin-btn-action:hover {
+    background: #EDF2F9 !important;
+    border-color: #0066FF !important;
+    color: #0B3D91 !important;
+}
+
+.admin-card-controls {
+    background: #F8FAFC !important;
+    border-top: 1px solid #E2E8F0 !important;
+}
+
+/* Modals */
+.modal-overlay {
+    background: rgba(11, 17, 27, 0.48) !important;
+}
+
+.modal-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EF !important;
+    color: #0B111B !important;
+    box-shadow: 0 24px 64px rgba(11, 17, 27, 0.18) !important;
+}
+
+.modal-header {
+    border-bottom: 1px solid #E2E8F0 !important;
+}
+
+.modal-header h2 {
+    color: #0B111B !important;
+}
+
+.modal-footer {
+    border-top: 1px solid #E2E8F0 !important;
+}
+
+.upload-dropzone {
+    background: #F4F7FB !important;
+    border-color: #CBD5E1 !important;
+    color: #475569 !important;
+}
+
+/* =========================================================================
+   CAREER PAGE (White + Brushed Silver + Electric Royal Blue)
+========================================================================== */
+.career-body {
+    background: #FFFFFF !important;
+    color: #0B111B !important;
+}
+
+.career-header,
+.career-header.scrolled {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-bottom: 1px solid #DCE4EF !important;
+    box-shadow: 0 2px 14px rgba(11, 17, 27, 0.05) !important;
+}
+
+.career-brand,
+.career-brand-name {
+    color: #0B111B !important;
+}
+
+.career-brand-sub {
+    color: #0B3D91 !important;
+}
+
+.career-nav a {
+    color: #334155 !important;
+}
+
+.career-nav a:hover {
+    color: #0B3D91 !important;
+}
+
+.career-nav-home {
+    background: rgba(0, 102, 255, 0.08) !important;
+    border-color: rgba(0, 102, 255, 0.35) !important;
+    color: #0B3D91 !important;
+}
+
+.career-nav-home:hover {
+    background: var(--brand-grad) !important;
+    color: #FFFFFF !important;
+}
+
+.career-mobile-toggle span {
+    background: #0B111B !important;
+}
+
+@media (max-width: 720px) {
+    .career-nav {
+        background: rgba(255, 255, 255, 0.98) !important;
+        border-bottom: 1px solid #DCE4EF !important;
+    }
+}
+
+.career-hero {
+    background:
+        radial-gradient(circle at 18% 20%, rgba(0, 102, 255, 0.11), transparent 46%),
+        radial-gradient(circle at 84% 25%, rgba(0, 166, 255, 0.11), transparent 46%),
+        linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%) !important;
+}
+
+.career-hero-media img,
+.career-hero-media video {
+    opacity: 0.18 !important;
+}
+
+.career-hero-overlay {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(244, 247, 251, 0.86) 68%, #F4F7FB 100%) !important;
+}
+
+.career-hero-grid {
+    background-image:
+        linear-gradient(rgba(0, 102, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 102, 255, 0.05) 1px, transparent 1px) !important;
+}
+
+.career-eyebrow {
+    background: rgba(0, 102, 255, 0.08) !important;
+    border-color: rgba(0, 102, 255, 0.3) !important;
+    color: #0B3D91 !important;
+}
+
+.career-hero-title {
+    background: linear-gradient(135deg, #0B111B 0%, #1E293B 48%, #0066FF 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.career-hero-subtitle,
+.career-section-desc,
+.division-desc,
+.opp-summary,
+.career-empty p {
+    color: #475569 !important;
+}
+
+.career-btn-primary,
+.career-type-tab.active,
+.opp-cta:not(.opp-cta-muted) {
+    background: var(--brand-grad) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+    box-shadow: 0 6px 20px rgba(0, 102, 255, 0.28) !important;
+}
+
+.career-btn-secondary,
+.career-type-tab,
+.career-select,
+.career-search,
+.opp-cta-muted {
+    background: #FFFFFF !important;
+    color: #334155 !important;
+    border-color: #CBD5E1 !important;
+}
+
+.career-stat-card,
+.division-card,
+.opp-card,
+.career-empty,
+.career-loading {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EF !important;
+    color: #0B111B !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+.career-stat-card:hover,
+.division-card:hover,
+.division-card.active,
+.opp-card:hover {
+    border-color: rgba(0, 102, 255, 0.45) !important;
+    box-shadow: var(--shadow-card-hover) !important;
+}
+
+.career-stat-value,
+.career-section-tag,
+.division-code,
+.division-subtitle,
+.opp-dept,
+.career-link-btn {
+    color: #0B3D91 !important;
+}
+
+.division-code {
+    background: rgba(0, 102, 255, 0.08) !important;
+    border-color: rgba(0, 102, 255, 0.28) !important;
+}
+
+.career-structure-section {
+    background: #FFFFFF !important;
+    border-top: 1px solid #DCE4EF !important;
+}
+
+.career-listings-section {
+    background: #F4F7FB !important;
+    border-top: 1px solid #DCE4EF !important;
+}
+
+.division-skill,
+.opp-chip {
+    background: #F1F5F9 !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #334155 !important;
+}
+
+.badge-internship {
+    background: rgba(0, 102, 255, 0.1) !important;
+    color: #0B3D91 !important;
+    border-color: rgba(0, 102, 255, 0.3) !important;
+}
+
+.badge-job {
+    background: rgba(11, 17, 27, 0.07) !important;
+    color: #0B111B !important;
+    border-color: rgba(11, 17, 27, 0.18) !important;
+}
+
+.badge-webinar {
+    background: rgba(217, 119, 6, 0.1) !important;
+    color: #b45309 !important;
+    border-color: rgba(217, 119, 6, 0.32) !important;
+}
+
+.status-open {
+    background: rgba(22, 163, 74, 0.1) !important;
+    color: #15803d !important;
+}
+
+.status-closing_soon {
+    background: rgba(217, 119, 6, 0.12) !important;
+    color: #b45309 !important;
+}
+
+.status-closed {
+    background: rgba(220, 38, 38, 0.1) !important;
+    color: #b91c1c !important;
+}
+
+.opp-footer {
+    border-top: 1px solid #E2E8F0 !important;
+}
+
+.active-filter-banner {
+    background: rgba(0, 102, 255, 0.07) !important;
+    border-color: rgba(0, 102, 255, 0.25) !important;
+    color: #0B111B !important;
+}
+
+.tab-count {
+    background: rgba(11, 17, 27, 0.08) !important;
+    color: #334155 !important;
+}
+
+.career-type-tab.active .tab-count {
+    background: rgba(255, 255, 255, 0.24) !important;
+    color: #FFFFFF !important;
+}
+
+.career-footer {
+    background: #FFFFFF !important;
+    border-top: 1px solid #DCE4EF !important;
+}
+
+.career-footer-brand strong {
+    color: #0B111B !important;
+}
+
+.career-modal-overlay {
+    background: rgba(11, 17, 27, 0.48) !important;
+}
+
+.career-modal-card {
+    background: #FFFFFF !important;
+    border-color: #DCE4EF !important;
+    color: #0B111B !important;
+}
+
+.career-modal-close {
+    background: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+    color: #0B111B !important;
+}
+
+.career-modal-section p,
+.career-modal-section li,
+.apply-field label {
+    color: #334155 !important;
+}
+
+.career-apply-box {
+    background: #F4F7FB !important;
+    border-color: #DCE4EF !important;
+}
+
+/* =========================================================================
+   HOMEPAGE HERO 4-SECOND AUTO-ROTATING SLIDESHOW (Crossfade + Ken Burns)
+========================================================================== */
+.hero-bg-container {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden;
+    z-index: 0 !important;
+    pointer-events: none;
+}
+
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.hero-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    background: transparent !important;
+    opacity: 0;
+    visibility: hidden;
+    transform: none !important;
+    transition: opacity 0.9s ease-in-out, visibility 0.9s ease-in-out;
+    will-change: opacity;
+    pointer-events: none;
+    z-index: 0;
+}
+
+video.hero-slide {
+    transform: none !important;
+    transition: opacity 0.9s ease-in-out, visibility 0.9s ease-in-out;
+    background: transparent !important;
+}
+
+.hero-slide.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: scale(1.06);
+    z-index: 1 !important;
+}
+
+video.hero-slide.active {
+    transform: none !important;
+}
+
+.hero-overlay-dark {
+    background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.24) 0%,
+            rgba(255, 255, 255, 0.10) 52%,
+            rgba(244, 247, 251, 0.78) 100%) !important;
+    opacity: 1 !important;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-overlay-glow {
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.36) 0%, rgba(0, 102, 255, 0.04) 68%, transparent 100%) !important;
+    opacity: 1 !important;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-grid-lines {
+    opacity: 0.16 !important;
+    z-index: 3;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 4;
+}
+
+.hero-slide-dots {
+    position: absolute;
+    bottom: 68px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hero-slide-dot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(11, 17, 27, 0.25);
+    background: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: width 0.35s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hero-slide-dot::after {
+    content: '';
+    position: absolute;
+    inset: -10px -8px;
+}
+
+.hero-slide-dot:hover {
+    border-color: #0066FF;
+}
+
+.hero-slide-dot.active {
+    width: 30px;
+    border-color: transparent;
+    background: linear-gradient(135deg, #0052D4 0%, #0066FF 55%, #00A6FF 100%);
+    box-shadow: 0 2px 10px rgba(0, 102, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+        transition: opacity 0.6s ease;
+        transform: none !important;
+    }
+
+    .hero-slide.active {
+        transform: none !important;
+    }
+}
+
+/* =========================================================================
+   HERO TYPOGRAPHY & PILL BAR POLISH (Crisp — No Over-Shading / Muddy Glows)
+========================================================================== */
+.hero-infinity-symbol {
+    filter: drop-shadow(0 4px 12px rgba(0, 102, 255, 0.25)) !important;
+}
+
+#hero h1.hero-title .company-brand-name,
+.hero-section .company-brand-name,
+.company-brand-name {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #3B485B !important;
+    color: #3B485B !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+.company-tagline,
+.hero-pillars-text,
+.pillar-tag-highlight,
+.dot-separator {
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+.company-tagline {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+}
+
+.pillar-tag-highlight {
+    color: #0B3D91 !important;
+}
+
+.hero-domains-bar {
+    background: rgba(255, 255, 255, 0.90) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid #DCE4EF !important;
+    box-shadow: 0 6px 20px rgba(11, 17, 27, 0.06) !important;
+    color: #1E293B !important;
+}
+
+.hero-domains-bar .domain-pill {
+    color: #1E293B !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+}
+
+.hero-domains-bar .bar-sep {
+    color: #0B3D91 !important;
+    opacity: 0.7 !important;
+}
+
+.hero-slide-dot:focus-visible {
+    outline: 2px solid #0066FF;
+    outline-offset: 2px;
+}
+
+.hero-slide-dot {
+    border-color: rgba(11, 17, 27, 0.2) !important;
+    box-shadow: none !important;
+}
+
+.hero-slide-dot.active {
+    box-shadow: 0 2px 8px rgba(0, 102, 255, 0.35) !important;
+}
+
+/* =========================================================================
+   DOMAINS (Photo Cards — Crisp White Text Over Dark Scrim)
+========================================================================== */
+.domain-card {
+    background: #0B111B !important;
+    border: 1px solid rgba(0, 102, 255, 0.25) !important;
+    box-shadow: 0 12px 32px rgba(11, 17, 27, 0.14) !important;
+    color: #FFFFFF !important;
+}
+
+.domain-card-bg-overlay {
+    background: linear-gradient(180deg,
+            rgba(6, 10, 18, 0.55) 0%,
+            rgba(6, 10, 18, 0.72) 55%,
+            rgba(6, 10, 18, 0.90) 100%) !important;
+}
+
+.domain-card h3,
+.domain-card .domain-card-title {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+.domain-card p,
+.domain-card .domain-card-desc {
+    color: #E2E8F0 !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35) !important;
+}
+
+.domain-card .domain-card-tags span,
+.domain-card .domain-tag {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #F8FAFC !important;
+}
+
+.domain-card .domain-card-cta {
+    color: #38BDF8 !important;
+}
+
+.domain-card:hover .domain-card-cta {
+    color: #7DD3FC !important;
+}
+
+.domain-card .domain-card-num,
+.domain-card .domain-card-icon {
+    color: #38BDF8 !important;
+    border-color: rgba(56, 189, 248, 0.4) !important;
+    background: rgba(0, 102, 255, 0.18) !important;
+}
+
+/* =========================================================================
+   OUR PROJECTS (Cinematic Showcase — Crisp Dark Player on Light Section)
+========================================================================== */
+.cinematic-stage {
+    background: #0B111B !important;
+    border: 1px solid #DCE4EF !important;
+    box-shadow: 0 18px 48px rgba(11, 17, 27, 0.14) !important;
+}
+
+.cinematic-nav-btn {
+    background: rgba(11, 17, 27, 0.65) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    color: #FFFFFF !important;
+}
+
+.cinematic-nav-btn:hover {
+    background: #0066FF !important;
+    border-color: #0066FF !important;
+}
+
+/* =========================================================================
+   SOLUTIONS PIPELINE (Crisp White Card + Clean Timeline Steps)
+========================================================================== */
+.pipeline-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EF !important;
+    box-shadow: 0 14px 40px rgba(11, 17, 27, 0.07) !important;
+    color: #0B111B !important;
+}
+
+.pipeline-card::before,
+.pipeline-card::after {
+    opacity: 0.18 !important;
+}
+
+.timeline-step {
+    background: #F4F7FB !important;
+    border: 1px solid #DCE4EF !important;
+    color: #0B111B !important;
+    box-shadow: none !important;
+}
+
+.timeline-step .step-index {
+    color: #0B3D91 !important;
+}
+
+.timeline-step .step-label {
+    color: #0B111B !important;
+    font-weight: 700 !important;
+}
+
+.timeline-step.highlight-step {
+    background: rgba(0, 102, 255, 0.1) !important;
+    border-color: rgba(0, 102, 255, 0.45) !important;
+}
+
+.timeline-step.success-step {
+    background: rgba(22, 163, 74, 0.1) !important;
+    border-color: rgba(22, 163, 74, 0.4) !important;
+}
+
+.timeline-step.success-step .step-index {
+    color: #15803d !important;
+}
+
+.timeline-arrow {
+    color: #0B3D91 !important;
+}
+
+.pipeline-support-text {
+    color: #475569 !important;
+}
+
+/* =========================================================================
+   CONTACT / FINAL CTA (Crisp White Card + Readable Details)
+========================================================================== */
+.final-cta-section {
+    background: #F4F7FB !important;
+}
+
+.final-cta-box {
+    background: linear-gradient(135deg, #EBF4FF 0%, #D9ECFF 100%) !important;
+    border: 1px solid #B7D5F6 !important;
+    box-shadow: 0 16px 44px rgba(0, 82, 212, 0.08) !important;
+    color: #0B111B !important;
+}
+
+.final-cta-box::before,
+.final-cta-box::after {
+    opacity: 0.15 !important;
+}
+
+.final-cta-title {
+    color: #0B111B !important;
+    -webkit-text-fill-color: #0B111B !important;
+    text-shadow: none !important;
+}
+
+.final-cta-sub {
+    color: #1E293B !important;
+}
+
+.direct-contact-details {
+    border-top: 1px solid rgba(0, 82, 212, 0.16) !important;
+    gap: 14px !important;
+}
+
+.contact-detail-item {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid #B7D5F6 !important;
+    border-radius: 10px !important;
+    padding: 12px 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+
+.contact-detail-item .detail-label {
+    color: #0B3D91 !important;
+    font-weight: 700 !important;
+}
+
+.contact-detail-item .detail-val,
+.contact-detail-item a.detail-val {
+    color: #0B111B !important;
+    font-weight: 600 !important;
+}
+
+.contact-detail-item a.detail-val:hover {
+    color: #0B3D91 !important;
+}
+
+/* Footer contrast & social icons */
+.footer-social a {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #334155 !important;
+}
+
+.footer-social a:hover {
+    border-color: #0066FF !important;
+    color: #0B3D91 !important;
+}
+
+/* =========================================================================
+   GLOBAL FOOTER (Light Blue Background + Crisp Black Text — All Pages)
+========================================================================== */
+footer,
+.site-footer,
+.career-footer {
+    background: linear-gradient(180deg, #E3F1FF 0%, #D4E8FF 100%) !important;
+    border-top: 1px solid #B7D5F6 !important;
+    color: #0B111B !important;
+}
+
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer strong,
+footer p,
+footer span,
+footer a,
+.site-footer h3,
+.site-footer h4,
+.site-footer p,
+.site-footer span,
+.site-footer a,
+.career-footer strong,
+.career-footer span,
+.career-footer p,
+.career-footer a {
+    color: #0B111B !important;
+}
+
+.site-footer a:hover,
+.career-footer a:hover {
+    color: #0B3D91 !important;
+}
+
+.site-footer .footer-bottom,
+.career-footer-copy {
+    border-top-color: rgba(11, 17, 27, 0.14) !important;
+    color: #0B111B !important;
+}
+
+.site-footer .footer-tagline-motto,
+.site-footer .logo-subtext {
+    color: #0B3D91 !important;
+    font-weight: 700 !important;
+}
+
+.site-footer .footer-social a {
+    background: #FFFFFF !important;
+    border: 1px solid #9EC5F2 !important;
+    color: #0B111B !important;
+}
+
+.site-footer .footer-social a:hover {
+    background: #0066FF !important;
+    border-color: #0066FF !important;
+    color: #FFFFFF !important;
+}
+
+/* =========================================================================
+   COLLEGES & INDUSTRIES SPLIT CARDS (Light Blue + Crisp Dark Text)
+========================================================================== */
+.split-card,
+.college-split-card,
+.industry-split-card {
+    background: linear-gradient(135deg, #EBF4FF 0%, #D9ECFF 100%) !important;
+    border: 1px solid #B7D5F6 !important;
+    box-shadow: 0 14px 40px rgba(0, 82, 212, 0.08) !important;
+    color: #0B111B !important;
+}
+
+.split-card .split-desc {
+    color: #1E293B !important;
+}
+
+.split-highlight-item {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid #B7D5F6 !important;
+    color: #0B111B !important;
+}
+
+.split-highlight-item h3,
+.split-highlight-item h4 {
+    color: #0B111B !important;
+}
+
+.split-highlight-item .highlight-bullet {
+    color: #0B3D91 !important;
+}
+
+.tech-graphic-frame,
+.tech-graphic-frame.enterprise-frame {
+    background: rgba(255, 255, 255, 0.82) !important;
+    border: 1px solid #9EC5F2 !important;
+    box-shadow: 0 8px 24px rgba(0, 82, 212, 0.08) !important;
+}
+
+.graphic-node {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 102, 255, 0.4) !important;
+    color: #0B3D91 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(0, 102, 255, 0.12) !important;
+}
+
+.graphic-line {
+    background: linear-gradient(180deg, #0066FF 0%, rgba(0, 102, 255, 0.25) 100%) !important;
+}
+
+.graphic-tags span {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0B111B !important;
+    font-weight: 600 !important;
+}
+
+/* =========================================================================
+   EDUCATION & TRAINING — Filter Pills & 8 Dark Photo Dept Cards
+========================================================================== */
+.dept-filter-btn {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #1E293B !important;
+    box-shadow: 0 2px 8px rgba(11, 17, 27, 0.04) !important;
+}
+
+.dept-filter-btn .btn-num {
+    color: #0B3D91 !important;
+    font-weight: 700 !important;
+}
+
+.dept-filter-btn:hover {
+    border-color: #0066FF !important;
+    color: #0B3D91 !important;
+}
+
+.dept-filter-btn.active {
+    background: var(--brand-grad) !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(0, 102, 255, 0.3) !important;
+}
+
+.dept-filter-btn.active .btn-num {
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.dept-card {
+    background: #0B111B !important;
+    border: 1px solid rgba(0, 102, 255, 0.25) !important;
+    box-shadow: 0 12px 32px rgba(11, 17, 27, 0.14) !important;
+    color: #FFFFFF !important;
+}
+
+.dept-card-bg-overlay {
+    background: linear-gradient(180deg,
+            rgba(6, 10, 18, 0.56) 0%,
+            rgba(6, 10, 18, 0.72) 55%,
+            rgba(6, 10, 18, 0.92) 100%) !important;
+}
+
+.dept-card h3,
+.dept-card .dept-card-title {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+.dept-card .dept-card-subtitle {
+    color: #7DD3FC !important;
+}
+
+.dept-card p.dept-card-desc,
+.dept-card .dept-card-desc {
+    color: #E2E8F0 !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35) !important;
+}
+
+.dept-card .dept-badge-cat {
+    color: #CBD5E1 !important;
+}
+
+.dept-card .dept-pill-num,
+.dept-card .dept-icon-wrapper {
+    background: rgba(0, 102, 255, 0.22) !important;
+    border-color: rgba(56, 189, 248, 0.45) !important;
+    color: #38BDF8 !important;
+}
+
+.dept-card .dept-tags span,
+.dept-card .dept-topics span,
+.dept-card .dept-skills-list span {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #F8FAFC !important;
+}
+
+/* =========================================================================
+   DEPT CARD TAGS & CTA — Razor-Sharp White Text Over Dark Photos
+========================================================================== */
+.dept-card .dept-tags-group .dept-tag,
+.dept-card .dept-tag {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.34) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(6px) !important;
+}
+
+.dept-card .dept-card-subtitle {
+    color: #E0F2FE !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+}
+
+.dept-card .dept-cta-btn,
+.dept-card .dept-cta-btn span {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+.dept-card .dept-cta-btn:hover,
+.dept-card .dept-cta-btn:hover span {
+    color: #7DD3FC !important;
+}
+
+.dept-card .dept-pill-num,
+.dept-card .dept-icon-wrapper {
+    color: #E0F2FE !important;
+    background: rgba(0, 102, 255, 0.32) !important;
+    border-color: rgba(125, 211, 252, 0.55) !important;
+}
+
+/* =========================================================================
+   OUR TECHNOLOGY DOMAINS (.domain-tech-card) — Crisp White Text on Dark Photos
+========================================================================== */
+.domain-tech-card {
+    background: #0B111B !important;
+    border: 1px solid rgba(0, 102, 255, 0.28) !important;
+    box-shadow: 0 14px 36px rgba(11, 17, 27, 0.14) !important;
+    color: #FFFFFF !important;
+}
+
+.domain-tech-card .domain-card-bg-overlay {
+    background: linear-gradient(180deg,
+            rgba(6, 10, 18, 0.56) 0%,
+            rgba(6, 10, 18, 0.72) 55%,
+            rgba(6, 10, 18, 0.92) 100%) !important;
+}
+
+.domain-tech-card h3,
+.domain-tech-card .domain-card-title {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+.domain-tech-card p,
+.domain-tech-card .domain-card-desc {
+    color: #E2E8F0 !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35) !important;
+}
+
+.domain-tech-card .domain-num-pill,
+.domain-tech-card .domain-svg-icon {
+    color: #E0F2FE !important;
+    background: rgba(0, 102, 255, 0.3) !important;
+    border: 1px solid rgba(125, 211, 252, 0.55) !important;
+}
+
+.domain-tech-card .domain-card-tags span,
+.domain-tech-card .domain-tag {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+.domain-tech-card .domain-card-cta,
+.domain-tech-card .domain-card-cta span {
+    color: #7DD3FC !important;
+    font-weight: 600 !important;
+}
+
+.domain-tech-card .domain-card-cta:hover,
+.domain-tech-card .domain-card-cta:hover span {
+    color: #FFFFFF !important;
+}
+
+/* Top Ecosystem badge above Domains */
+.ecosystem-badge,
+.core-ecosystem-badge,
+.domains-brand-badge {
+    background: #EBF4FF !important;
+    border: 1px solid #B7D5F6 !important;
+    color: #0B3D91 !important;
+}
+
+/* =========================================================================
+   PROJECT SHOWCASE — Fix Horizontal Controls Bar Layout
+========================================================================== */
+.cinematic-controls-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px !important;
+    padding: 14px 22px !important;
+    background: rgba(6, 10, 18, 0.94) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.cinematic-dots-container {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.cinematic-dot {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 999px !important;
+    border: none !important;
+    background: rgba(255, 255, 255, 0.35) !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+}
+
+.cinematic-dot.active {
+    width: 26px !important;
+    background: linear-gradient(135deg, #0066FF 0%, #00A6FF 100%) !important;
+}
+
+.cinematic-slide-counter {
+    color: #E2E8F0 !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap !important;
+}
+
+.cinematic-nav-btn,
+.cinematic-play-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #FFFFFF !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    padding: 0 !important;
+}
+
+.cinematic-nav-btn:hover,
+.cinematic-play-toggle:hover {
+    background: #0066FF !important;
+    border-color: #0066FF !important;
+}
+
+/* =========================================================================
+   PROJECT SHOWCASE MEDIA — Full-Screen Responsive Across All Devices
+========================================================================== */
+#our-projects.cinematic-showcase-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-bottom: 0 !important;
+    overflow-x: hidden !important;
+}
+
+#our-projects.cinematic-showcase-section>.section-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+#our-projects.cinematic-showcase-section .projects-header {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    max-width: 1200px !important;
+    margin: 0 auto 24px !important;
+}
+
+#our-projects .cinematic-stage {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    background: #060A12 !important;
+    box-shadow: 0 18px 48px rgba(11, 17, 27, 0.16) !important;
+    overflow: hidden !important;
+}
+
+.cinematic-viewport {
+    position: relative !important;
+    width: 100% !important;
+    height: calc(100vh - 110px) !important;
+    min-height: 500px !important;
+    max-height: 92vh !important;
+    background: #060A12 !important;
+    overflow: hidden !important;
+}
+
+.cinematic-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    background: #060A12 !important;
+}
+
+.cinematic-slide img,
+.cinematic-slide video {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    border-radius: 0 !important;
+    display: block !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Tablet View (769px – 1024px) */
+@media (max-width: 1024px) {
+    .cinematic-viewport {
+        height: 62vh !important;
+        min-height: 380px !important;
+        max-height: 70vh !important;
+    }
+
+    .cinematic-slide img,
+    .cinematic-slide video {
+        object-fit: contain !important;
+        background: #060A12 !important;
+    }
+}
+
+/* Mobile View (≤ 768px) */
+@media (max-width: 768px) {
+    #our-projects.cinematic-showcase-section .projects-header {
+        margin-bottom: 16px !important;
+    }
+
+    .cinematic-viewport {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9 !important;
+        min-height: 240px !important;
+        max-height: 65vh !important;
+    }
+
+    .cinematic-slide img,
+    .cinematic-slide video {
+        object-fit: contain !important;
+        background: #060A12 !important;
+    }
+
+    .cinematic-controls-bar {
+        padding: 10px 14px !important;
+        gap: 12px !important;
+    }
+
+    .cinematic-nav-btn,
+    .cinematic-play-toggle {
+        width: 34px !important;
+        height: 34px !important;
+    }
+}
+
+.dept-card.is-hidden-dept {
+    display: none !important;
+}
+
+/* =========================================================================
+   SUPER ADMIN — Projects Tab (#our-projects) Light Background Fix
+========================================================================== */
+#dashboard-screen .our-projects-section,
+#dashboard-screen #our-projects {
+    background: #F4F7FB !important;
+    background-image: none !important;
+    color: #0B111B !important;
+}
+
+#dashboard-screen #our-projects::before,
+#dashboard-screen #our-projects::after {
+    display: none !important;
+}
+
+#dashboard-screen #our-projects .projects-header h2,
+#dashboard-screen #our-projects h2,
+#dashboard-screen #our-projects h3 {
+    color: #0B111B !important;
+    -webkit-text-fill-color: #0B111B !important;
+    text-shadow: none !important;
+}
+
+#dashboard-screen #our-projects .projects-header p,
+#dashboard-screen #our-projects p {
+    color: #475569 !important;
+}
+
+#dashboard-screen #our-projects .section-container>div:first-child {
+    background: linear-gradient(135deg, #EBF4FF 0%, #D9ECFF 100%) !important;
+    border: 1px solid #B7D5F6 !important;
+    box-shadow: 0 8px 24px rgba(0, 82, 212, 0.08) !important;
+}
+
+#dashboard-screen #our-projects .section-container>div:first-child div[style*="color:#0B3D91"],
+#dashboard-screen #our-projects .section-container>div:first-child div[style*="color:#00f0ff"] {
+    color: #0B3D91 !important;
+}
+
+#dashboard-screen #btn-add-new-project {
+    background: linear-gradient(135deg, #0052D4 0%, #0066FF 55%, #00A6FF 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 18px rgba(0, 102, 255, 0.3) !important;
+}
+
+#dashboard-screen .project-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EF !important;
+    box-shadow: 0 8px 24px rgba(11, 17, 27, 0.06) !important;
+}
+
+/* =========================================================================
+   SUPER ADMIN — Fixed Left Sidebar + Minimal Top Header + Responsive Drawer
+========================================================================== */
+#dashboard-screen {
+    background: #F4F7FB !important;
+    min-height: 100vh !important;
+    width: 100% !important;
+    display: block;
+}
+
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 256px;
+    background: #FFFFFF;
+    border-right: 1px solid #DCE4EF;
+    box-shadow: 4px 0 24px rgba(11, 17, 27, 0.04);
+    display: flex;
+    flex-direction: column;
+    z-index: 10002;
+    overflow-y: auto;
+    padding: 16px 12px 14px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.admin-sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 8px 14px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.admin-sidebar-brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-sidebar-logo {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    border-radius: 0;
+}
+
+.admin-sidebar-brand-name {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #0B111B;
+    line-height: 1.1;
+}
+
+.admin-sidebar-brand-sub {
+    display: block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #0B3D91;
+    margin-top: 2px;
+}
+
+.admin-sidebar-close {
+    display: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #DCE4EF;
+    background: #F4F7FB;
+    color: #334155;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-sidebar-section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #94A3B8;
+    padding: 4px 10px 6px;
+}
+
+#dashboard-screen .admin-sidebar-nav.admin-tab-bar {
+    position: static !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    height: auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+#dashboard-screen .admin-sidebar-nav .admin-tab-btn {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    border-radius: 10px !important;
+    border: none !important;
+    border-left: 3.5px solid transparent !important;
+    border-bottom: none !important;
+    background: transparent !important;
+    color: #475569 !important;
+    font-size: 0.89rem !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
+}
+
+.admin-nav-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#dashboard-screen .admin-sidebar-nav .admin-tab-btn:hover {
+    background: #F1F5F9 !important;
+    color: #0B111B !important;
+}
+
+#dashboard-screen .admin-sidebar-nav .admin-tab-btn.active {
+    background: rgba(0, 102, 255, 0.09) !important;
+    border-left-color: #0066FF !important;
+    color: #0B3D91 !important;
+    font-weight: 700 !important;
+}
+
+#dashboard-screen .admin-sidebar-nav .admin-tab-btn.active svg {
+    color: #0B3D91 !important;
+}
+
+#dashboard-screen .admin-sidebar-nav .admin-tab-badge {
+    min-width: 24px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(0, 102, 255, 0.10) !important;
+    color: #0B3D91 !important;
+}
+
+#dashboard-screen .admin-sidebar-nav .admin-tab-btn.active .admin-tab-badge {
+    background: #0066FF !important;
+    color: #FFFFFF !important;
+}
+
+.admin-sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-sidebar-action {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    padding: 9px 12px !important;
+    border-radius: 9px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+.admin-sidebar-logout {
+    width: 100% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 9px 12px !important;
+    border-radius: 9px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    background: #FEF2F2 !important;
+    border: 1px solid #FECACA !important;
+    color: #B91C1C !important;
+    cursor: pointer !important;
+    transition: background 0.18s ease, border-color 0.18s ease !important;
+}
+
+.admin-sidebar-logout:hover {
+    background: #FEE2E2 !important;
+    border-color: #F87171 !important;
+}
+
+.admin-topbar {
+    position: fixed;
+    top: 0;
+    left: 256px;
+    right: 0;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #DCE4EF;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 9998;
+}
+
+.admin-topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: #64748B;
+}
+
+.admin-topbar-title strong {
+    color: #0B111B;
+    font-weight: 700;
+}
+
+.admin-topbar-sep {
+    color: #CBD5E1;
+}
+
+.admin-sidebar-toggle {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    border: 1px solid #DCE4EF;
+    background: #FFFFFF;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.admin-sidebar-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: #0B111B;
+}
+
+.admin-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(2px);
+    z-index: 10001;
+}
+
+.admin-sidebar-backdrop.open {
+    display: block;
+}
+
+#dashboard-screen .site-main {
+    margin-left: 256px !important;
+    width: calc(100% - 256px) !important;
+    padding: 74px 24px 36px !important;
+    min-height: 100vh !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+}
+
+#dashboard-screen .admin-panel {
+    max-width: 100% !important;
+    margin: 0 auto 2.5rem !important;
+    padding: 0 !important;
+}
+
+#dashboard-screen #our-projects {
+    padding-top: 0.25rem !important;
+}
+
+@media (max-width: 1024px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        width: 270px;
+        max-width: 84vw;
+    }
+
+    .admin-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .admin-sidebar-close {
+        display: inline-flex;
+    }
+
+    .admin-topbar {
+        left: 0 !important;
+        padding: 0 16px;
+    }
+
+    .admin-sidebar-toggle {
+        display: inline-flex;
+    }
+
+    #dashboard-screen .site-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 70px 14px 30px !important;
+    }
+}
+
+/* =========================================================================
+   SUPER ADMIN — Career Hero Banner Preview (Light Sky Blue + Dark Text)
+========================================================================== */
+.admin-hero-preview {
+    background: linear-gradient(135deg, #E3F2FF 0%, #CEE7FF 100%) !important;
+    border: 1px solid #9EC5F2 !important;
+    box-shadow: 0 8px 24px rgba(0, 82, 212, 0.08) !important;
+}
+
+.admin-hero-preview-bg {
+    opacity: 0.16 !important;
+}
+
+#hero-prev-badge {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid #9EC5F2 !important;
+    color: #0B3D91 !important;
+}
+
+#hero-prev-title {
+    color: #0B111B !important;
+    -webkit-text-fill-color: #0B111B !important;
+    text-shadow: none !important;
+}
+
+#hero-prev-subtitle {
+    color: #1E293B !important;
+    text-shadow: none !important;
+}
+
+/* =========================================================================
+   SUPER ADMIN — High-Contrast Pill Badges (Job / Webinar / Internship / Status)
+========================================================================== */
+.admin-pill {
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    padding: 4px 10px !important;
+}
+
+.pill-internship {
+    background: #DBEAFE !important;
+    color: #0047B3 !important;
+    border: 1px solid #93C5FD !important;
+}
+
+.pill-job {
+    background: #E2E8F0 !important;
+    color: #0B111B !important;
+    border: 1px solid #94A3B8 !important;
+}
+
+.pill-webinar {
+    background: #FEF3C7 !important;
+    color: #92400E !important;
+    border: 1px solid #F59E0B !important;
+}
+
+.pill-open,
+.pill-selected {
+    background: #DCFCE7 !important;
+    color: #166534 !important;
+    border: 1px solid #86EFAC !important;
+}
+
+.pill-closing_soon,
+.pill-shortlisted {
+    background: #FFEDD5 !important;
+    color: #9A3412 !important;
+    border: 1px solid #FDBA74 !important;
+}
+
+.pill-closed,
+.pill-rejected {
+    background: #FEE2E2 !important;
+    color: #991B1B !important;
+    border: 1px solid #FCA5A5 !important;
+}
+
+.pill-new {
+    background: #DBEAFE !important;
+    color: #0047B3 !important;
+    border: 1px solid #93C5FD !important;
+}
+
+/* =========================================================================
+   SUPER ADMIN — Modals Above Header, Light Header/Footer & Clean Scroll
+========================================================================== */
+.modal-overlay {
+    z-index: 20000 !important;
+    padding: 20px !important;
+    background: rgba(11, 17, 27, 0.52) !important;
+    backdrop-filter: blur(6px) !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.modal-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EF !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 64px rgba(11, 17, 27, 0.22) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: 90vh !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+.modal-header {
+    background: #F4F7FB !important;
+    border-bottom: 1px solid #DCE4EF !important;
+    padding: 1rem 1.35rem !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.modal-header h2,
+.modal-header h3 {
+    color: #0B111B !important;
+    margin: 0 !important;
+}
+
+.modal-close {
+    color: #475569 !important;
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
+    width: 34px !important;
+    height: 34px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.modal-close:hover {
+    color: #0B3D91 !important;
+    border-color: #0066FF !important;
+}
+
+.modal-body {
+    background: #FFFFFF !important;
+    color: #0B111B !important;
+    padding: 1.25rem 1.35rem !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    max-height: none !important;
+}
+
+.modal-footer {
+    background: #F4F7FB !important;
+    border-top: 1px solid #DCE4EF !important;
+    padding: 0.9rem 1.35rem !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+}
+
+/* =========================================================================
+   CAREER PAGE — 4-Second Auto-Rotating Hero Slideshow (Crossfade + Ken Burns)
+========================================================================== */
+.career-hero-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.career-hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1.2s ease-in-out, transform 5s ease-out;
+    will-change: opacity, transform;
+}
+
+.career-hero-slide.active {
+    opacity: 0.92;
+    transform: scale(1.05);
+    z-index: 1;
+}
+
+.career-hero-overlay {
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.94) 0%,
+            rgba(255, 255, 255, 0.80) 44%,
+            rgba(244, 247, 251, 0.30) 78%,
+            rgba(244, 247, 251, 0.14) 100%) !important;
+    z-index: 1 !important;
+}
+
+.career-hero-content {
+    position: relative;
+    z-index: 3 !important;
+}
+
+.career-hero-dots {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.career-hero-dot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(11, 17, 27, 0.24);
+    background: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    transition: width 0.35s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.career-hero-dot::after {
+    content: '';
+    position: absolute;
+    inset: -10px -8px;
+}
+
+.career-hero-dot:hover {
+    border-color: #0066FF;
+}
+
+.career-hero-dot.active {
+    width: 30px;
+    border-color: transparent;
+    background: linear-gradient(135deg, #0052D4 0%, #0066FF 55%, #00A6FF 100%);
+    box-shadow: 0 2px 8px rgba(0, 102, 255, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .career-hero-slide {
+        transition: opacity 0.6s ease;
+        transform: none !important;
+    }
+
+    .career-hero-slide.active {
+        transform: none !important;
+    }
+}
+
+/* =========================================================================
+   CAREER PAGE — Login / Sign Up Navbar Controls & Auth Modal
+========================================================================== */
+.career-auth-guest,
+.career-auth-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.career-auth-btn {
+    padding: 0.45rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.career-auth-login {
+    background: #FFFFFF;
+    color: #0B111B;
+    border: 1px solid #CBD5E1;
+}
+
+.career-auth-login:hover {
+    border-color: #0066FF;
+    color: #0B3D91;
+}
+
+.career-auth-signup {
+    background: linear-gradient(135deg, #0052D4 0%, #0066FF 55%, #00A6FF 100%);
+    color: #FFFFFF;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.26);
+}
+
+.career-auth-user {
+    background: #EBF4FF;
+    border: 1px solid #B7D5F6;
+    border-radius: 999px;
+    padding: 4px 10px 4px 6px;
+}
+
+.career-user-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.career-user-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0B111B;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.career-auth-logout {
+    background: transparent;
+    border: none;
+    color: #0B3D91;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 6px;
+}
+
+.career-auth-gate {
+    background: linear-gradient(135deg, #EBF4FF 0%, #DCEEFF 100%);
+    border: 1px solid #B7D5F6;
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.auth-gate-title {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0B111B;
+}
+
+.auth-gate-desc {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    color: #334155;
+}
+
+.auth-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.career-auth-overlay {
+    z-index: 3000 !important;
+}
+
+.career-auth-card {
+    position: relative;
+    width: min(440px, 100%);
+    background: #FFFFFF;
+    border: 1px solid #DCE4EF;
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 24px 64px rgba(11, 17, 27, 0.22);
+    color: #0B111B;
+}
+
+.auth-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+    padding-right: 36px;
+}
+
+.auth-brand-row strong {
+    display: block;
+    font-size: 1.15rem;
+    color: #0B111B;
+}
+
+.auth-brand-row span {
+    display: block;
+    font-size: 0.78rem;
+    color: #64748B;
+}
+
+.google-signin-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.google-setup-note {
+    margin: 0;
+    font-size: 0.76rem;
+    color: #475569;
+    text-align: center;
+    background: #F4F7FB;
+    border: 1px dashed #CBD5E1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.1rem 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #94A3B8;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #E2E8F0;
+}
+
+.auth-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.auth-mode-tab {
+    padding: 0.55rem;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-mode-tab.active {
+    background: #EBF4FF;
+    border-color: #0066FF;
+    color: #0B3D91;
+}
+
+/* =========================================================================
+   AUTH MODAL — Google Button, Forgot Password Link & High-Contrast Alerts
+========================================================================== */
+.google-fallback-btn {
+    width: 100%;
+    max-width: 360px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0.68rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0B111B;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(11, 17, 27, 0.06);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.google-fallback-btn:hover {
+    border-color: #0066FF;
+    background: #F8FAFC;
+}
+
+.auth-link-btn {
+    background: none;
+    border: none;
+    color: #0B3D91;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 0;
+}
+
+.auth-link-btn:hover {
+    text-decoration: underline;
+    color: #0B3D91;
+}
+
+#auth-modal-alert {
+    background: #FEE2E2 !important;
+    border: 1px solid #FCA5A5 !important;
+    color: #991B1B !important;
+    font-weight: 600 !important;
+}
+
+.apply-success-inline {
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    background: #DCFCE7;
+    border: 1px solid #86EFAC;
+    color: #166534;
+    margin-bottom: 12px;
+}
+
+/* =========================================================================
+   OFFICIAL COMPANY LOGO — Seamless Blend & Crisp Proportions
+========================================================================== */
+.logo-img,
+.hero-infinity-symbol,
+.footer-infinity-icon,
+.career-brand-logo,
+.career-footer-brand img,
+.auth-brand-row img,
+.login-logo-area img {
+    mix-blend-mode: multiply !important;
+    object-fit: contain !important;
+    filter: none !important;
+    background: transparent !important;
+}
+
+.hero-infinity-symbol {
+    width: auto !important;
+    height: clamp(110px, 18vw, 175px) !important;
+    max-width: 90vw !important;
+}
+
+.logo-img {
+    height: 44px !important;
+    width: auto !important;
+}
+
+.career-brand-logo {
+    height: 40px !important;
+    width: auto !important;
+}
+
+.footer-infinity-icon,
+.career-footer-brand img {
+    height: 48px !important;
+    width: auto !important;
+}
+
+.login-logo-area img {
+    height: 60px !important;
+    width: auto !important;
+}
+
+.auth-brand-row img {
+    height: 48px !important;
+    width: auto !important;
+}
+
+/* =========================================================================
+   TRANSPARENT GLASS HEADER & ROUND HERO LOGO BADGE
+========================================================================== */
+#site-header,
+.site-header {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: 1px solid transparent !important;
+    box-shadow: none !important;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+#site-header.scrolled,
+.site-header.scrolled {
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid rgba(220, 228, 239, 0.75) !important;
+    box-shadow: 0 4px 16px rgba(11, 17, 27, 0.05) !important;
+}
+
+.main-navigation a {
+    color: #0B111B !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9) !important;
+}
+
+.main-navigation a:hover,
+.main-navigation a.active,
+.nav-career-link {
+    color: #0B3D91 !important;
+}
+
+/* Clean Floating Hero Infinity Symbol (Matches Crisp Footer Logo — No Circle Crop) */
+.hero-emblem-wrapper {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    margin: 0 auto 1rem !important;
+}
+
+.hero-infinity-symbol {
+    width: auto !important;
+    height: clamp(82px, 12vw, 134px) !important;
+    max-width: 82vw !important;
+    border-radius: 0 !important;
+    object-fit: contain !important;
+    mix-blend-mode: multiply !important;
+    filter: none !important;
+    background: transparent !important;
+}
+
+/* Navbar Logo (Matches Footer Aspect Ratio 2:1 — Sharp, Uncropped, Seamless) */
+.logo-img {
+    height: 36px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: 36px !important;
+    border-radius: 0 !important;
+    object-fit: contain !important;
+    mix-blend-mode: multiply !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.logo:hover .logo-img {
+    transform: scale(1.04) !important;
+    box-shadow: none !important;
+}
+
+.career-brand-logo {
+    height: 36px !important;
+    width: auto !important;
+    border-radius: 0 !important;
+    object-fit: contain !important;
+    mix-blend-mode: multiply !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 640px) {
+
+    .logo-img,
+    .career-brand-logo {
+        height: 30px !important;
+        max-height: 30px !important;
+    }
+
+    .hero-infinity-symbol {
+        height: 82px !important;
+    }
+}
+
+/* =========================================================================
+   CONTACT SECTION FORM (Matches Light Blue Card + Electric Royal Blue Theme)
+========================================================================== */
+.contact-form-wrap {
+    max-width: 760px;
+    margin: 2rem auto 2.25rem;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #B7D5F6;
+    border-radius: 18px;
+    padding: 1.75rem;
+    box-shadow: 0 12px 32px rgba(0, 82, 212, 0.08);
+}
+
+.contact-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.contact-field label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #0B111B;
+}
+
+.contact-field input[type="tel"],
+.contact-field input[type="email"],
+.contact-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFFFF !important;
+    color: #0B111B !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    padding: 0.72rem 0.9rem !important;
+    font-size: 0.92rem !important;
+    font-family: inherit !important;
+    outline: none !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.contact-field input[readonly] {
+    background: #F1F5F9 !important;
+    color: #475569 !important;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    border-color: #0066FF !important;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.14) !important;
+}
+
+.contact-same-check {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    margin-top: 2px;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    color: #0B3D91 !important;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.contact-same-check input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #0066FF;
+    cursor: pointer;
+}
+
+.contact-form-alert {
+    background: #FEE2E2;
+    border: 1px solid #FCA5A5;
+    color: #991B1B;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.7rem 0.95rem;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+.contact-submit-btn {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.contact-form-success {
+    text-align: center;
+    padding: 1.5rem 1rem;
+}
+
+.contact-success-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #DCFCE7;
+    border: 1px solid #86EFAC;
+    color: #166534;
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+}
+
+.contact-form-success h3 {
+    margin: 0 0 0.4rem;
+    color: #0B111B !important;
+}
+
+.contact-form-success p {
+    margin: 0 0 1.25rem;
+    color: #475569 !important;
+    font-size: 0.92rem;
+}
+
+@media (max-width: 680px) {
+    .contact-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-wrap {
+        padding: 1.25rem;
+    }
+}
+
+/* =========================================================================
+   GLOBAL FOOTER CONTACT STRIP (Phone, HQ Address & Email on All Pages)
+========================================================================== */
+.footer-contact-strip {
+    width: min(1220px, 92%);
+    margin: 1.75rem auto 1.25rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(11, 17, 27, 0.14);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.footer-contact-item {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0.25rem 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-contact-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #0B3D91 !important;
+    text-transform: uppercase;
+}
+
+.footer-contact-val,
+a.footer-contact-val {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0B111B !important;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+a.footer-contact-val:hover {
+    color: #0B3D91 !important;
+    text-decoration: underline;
+}
+
+@media (max-width: 820px) {
+    .footer-contact-strip {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================================
+   COMPACT RESPONSIVE FOOTER & MULTI-VIEWPORT POLISH (Mobile / Tablet / Desktop)
+========================================================================== */
+
+/* Global overflow safety */
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* Laptop / Desktop compact footer */
+.site-footer {
+    padding: 2rem 0 0 !important;
+}
+
+.site-footer .footer-container {
+    width: min(1220px, 92%) !important;
+    margin: 0 auto !important;
+    padding: 0 0 1.25rem !important;
+    gap: 1.5rem !important;
+}
+
+.site-footer .footer-column h3,
+.site-footer .footer-column h4 {
+    margin: 0 0 0.65rem !important;
+    font-size: 0.88rem !important;
+}
+
+.site-footer .footer-column ul,
+.site-footer .footer-links {
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0.35rem !important;
+}
+
+.site-footer .footer-column li {
+    margin-bottom: 0.3rem !important;
+    line-height: 1.35 !important;
+    font-size: 0.85rem !important;
+}
+
+.site-footer .footer-desc {
+    margin: 0.45rem 0 0.7rem !important;
+    font-size: 0.84rem !important;
+    line-height: 1.45 !important;
+}
+
+.footer-contact-strip {
+    width: min(1220px, 92%) !important;
+    margin: 0.75rem auto 0.9rem !important;
+    padding-top: 0.9rem !important;
+    gap: 0.75rem 1.5rem !important;
+}
+
+.footer-contact-item {
+    gap: 2px !important;
+    padding: 0 !important;
+}
+
+.footer-contact-label {
+    font-size: 0.66rem !important;
+}
+
+.footer-contact-val,
+a.footer-contact-val {
+    font-size: 0.82rem !important;
+    line-height: 1.3 !important;
+}
+
+.site-footer .footer-bottom {
+    padding: 0.85rem 4% !important;
+    margin-top: 0 !important;
+    font-size: 0.78rem !important;
+}
+
+.career-footer {
+    padding: 1.4rem 0 1rem !important;
+}
+
+.career-footer .career-footer-contact-strip {
+    margin: 0.85rem auto 0 !important;
+    padding-top: 0.85rem !important;
+}
+
+/* Tablet View (641px – 1024px) */
+@media (max-width: 1024px) {
+    .site-footer .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 1.25rem 2rem !important;
+        padding-bottom: 1rem !important;
+    }
+
+    .footer-contact-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.65rem 1.25rem !important;
+    }
+
+    .section-container,
+    .domains-container,
+    .career-container {
+        width: 94% !important;
+    }
+}
+
+/* Mobile View (<= 640px) — Extra Compact Footer & Clean Spacing */
+@media (max-width: 640px) {
+    .site-footer {
+        padding: 1.4rem 0 0 !important;
+    }
+
+    .site-footer .footer-container {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 1rem 1rem !important;
+        padding-bottom: 0.9rem !important;
+    }
+
+    .site-footer .footer-brand-col {
+        grid-column: 1 / -1 !important;
+    }
+
+    .site-footer .footer-column h3,
+    .site-footer .footer-column h4 {
+        font-size: 0.8rem !important;
+        margin-bottom: 0.4rem !important;
+    }
+
+    .site-footer .footer-column li,
+    .site-footer .footer-desc {
+        font-size: 0.78rem !important;
+        margin-bottom: 0.22rem !important;
+    }
+
+    .footer-contact-strip {
+        grid-template-columns: 1fr !important;
+        gap: 0.5rem !important;
+        margin: 0.65rem auto 0.75rem !important;
+        padding-top: 0.75rem !important;
+    }
+
+    .footer-contact-val,
+    a.footer-contact-val {
+        font-size: 0.8rem !important;
+    }
+
+    .site-footer .footer-bottom,
+    .site-footer .footer-bottom-container {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 0.35rem !important;
+        padding: 0.7rem 1rem !important;
+        font-size: 0.74rem !important;
+    }
+
+    .career-footer {
+        padding: 1.15rem 0 0.85rem !important;
+    }
+
+    .career-footer-inner {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.65rem !important;
+    }
+
+    .career-footer-links {
+        gap: 0.85rem !important;
+    }
+
+    /* Mobile hero & section breathing room */
+    .site-header .logo {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+
+    .hero-emblem-wrapper {
+        width: auto !important;
+        height: auto !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    .hero-infinity-symbol {
+        height: 68px !important;
+        width: auto !important;
+        max-width: 82vw !important;
+        object-fit: contain !important;
+    }
+
+    .hero-overlay-glow {
+        display: none !important;
+    }
+
+    .hero-overlay-dark {
+        background: linear-gradient(180deg,
+                rgba(255, 255, 255, 0.04) 0%,
+                rgba(255, 255, 255, 0.0) 60%,
+                rgba(244, 247, 251, 0.45) 100%) !important;
+    }
+
+    .hero-slide {
+        object-fit: cover !important;
+        object-position: center center !important;
+        background: transparent !important;
+    }
+
+    .hero-scroll-indicator {
+        display: none !important;
+    }
+
+    .hero-domains-bar {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        padding: 8px 12px !important;
+        font-size: 0.76rem !important;
+    }
+
+    .contact-form-wrap {
+        padding: 1rem !important;
+    }
+}
+
+/* Ensure all Explore / CTA links stay clickable above overlays on all viewports */
+.card-cta-link,
+.domain-card-cta,
+.domain-card-cta *,
+#hero-cta-primary,
+#hero-cta-secondary,
+.career-btn {
+    position: relative;
+    z-index: 5;
+    pointer-events: auto !important;
+    touch-action: manipulation;
+}
+
+.what-we-do-card::before,
+.domain-tech-card::before,
+.domain-card-bg-wrap,
+.domain-card-bg-overlay,
+.career-hero-media,
+.career-hero-overlay,
+.career-hero-grid {
+    pointer-events: none !important;
+}
+
+/* =========================================================================
+   MOBILE & TABLET HAMBURGER MENU (<= 1024px) — All Pages (index, domains, career)
+========================================================================== */
+@media (max-width: 1024px) {
+
+    #site-header .header-container,
+    .career-header-inner {
+        position: relative !important;
+        z-index: 10050 !important;
+    }
+
+    .mobile-nav-toggle,
+    .career-mobile-toggle {
+        display: inline-flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 5px !important;
+        width: 44px !important;
+        height: 44px !important;
+        padding: 8px !important;
+        border-radius: 10px !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        border: 1px solid #CBD5E1 !important;
+        cursor: pointer !important;
+        position: relative !important;
+        z-index: 10060 !important;
+        pointer-events: auto !important;
+        touch-action: manipulation !important;
+        flex-shrink: 0 !important;
+        box-shadow: 0 2px 10px rgba(11, 17, 27, 0.08) !important;
+    }
+
+    .mobile-nav-toggle .hamburger-bar,
+    .career-mobile-toggle span {
+        display: block !important;
+        width: 22px !important;
+        height: 2.5px !important;
+        border-radius: 2px !important;
+        background: #0B111B !important;
+        transition: transform 0.25s ease, opacity 0.2s ease !important;
+        pointer-events: none !important;
+    }
+
+    .mobile-nav-toggle.is-active .hamburger-bar:nth-child(1),
+    .career-mobile-toggle.is-active span:nth-child(1) {
+        transform: translateY(7.5px) rotate(45deg) !important;
+    }
+
+    .mobile-nav-toggle.is-active .hamburger-bar:nth-child(2),
+    .career-mobile-toggle.is-active span:nth-child(2) {
+        opacity: 0 !important;
+    }
+
+    .mobile-nav-toggle.is-active .hamburger-bar:nth-child(3),
+    .career-mobile-toggle.is-active span:nth-child(3) {
+        transform: translateY(-7.5px) rotate(-45deg) !important;
+    }
+
+    /* Drawer state for index.html & domains.html */
+    #primary-navigation.main-navigation {
+        display: none !important;
+        position: fixed !important;
+        top: 72px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: calc(100vh - 72px) !important;
+        overflow-y: auto !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        border-bottom: 1px solid #DCE4EF !important;
+        box-shadow: 0 18px 40px rgba(11, 17, 27, 0.14) !important;
+        padding: 1rem 1.25rem 1.5rem !important;
+        z-index: 10040 !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    #primary-navigation.main-navigation.is-active,
+    #primary-navigation.main-navigation.is-open {
+        display: block !important;
+    }
+
+    #primary-navigation.main-navigation ul {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 4px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+        width: 100% !important;
+    }
+
+    #primary-navigation.main-navigation li {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    #primary-navigation.main-navigation a {
+        display: block !important;
+        width: 100% !important;
+        padding: 0.85rem 1rem !important;
+        border-radius: 10px !important;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+        color: #0B111B !important;
+        text-shadow: none !important;
+        box-sizing: border-box !important;
+    }
+
+    #primary-navigation.main-navigation a:hover,
+    #primary-navigation.main-navigation a.active {
+        background: #EBF4FF !important;
+        color: #0B3D91 !important;
+    }
+
+    /* Drawer state for career.html */
+    #career-nav.career-nav {
+        display: none !important;
+        position: fixed !important;
+        top: 70px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-height: calc(100vh - 70px) !important;
+        overflow-y: auto !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+        backdrop-filter: blur(16px) !important;
+        border-bottom: 1px solid #DCE4EF !important;
+        box-shadow: 0 18px 40px rgba(11, 17, 27, 0.14) !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 1rem 1.25rem 1.5rem !important;
+        gap: 8px !important;
+        z-index: 10040 !important;
+    }
+
+    #career-nav.career-nav.open {
+        display: flex !important;
+    }
+
+    #career-nav.career-nav a {
+        padding: 0.75rem 0.9rem !important;
+        border-radius: 10px !important;
+        color: #0B111B !important;
+    }
+}
+
+/* =========================================================================
+   FOOTER SOCIAL MEDIA ICONS (LinkedIn & Instagram — Every Public Page)
+========================================================================== */
+.footer-social {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+}
+
+.career-footer .footer-social {
+    margin-top: 0 !important;
+}
+
+.footer-social a {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFFFF !important;
+    border: 1px solid #C5DAF5 !important;
+    color: #0B111B !important;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+    box-shadow: 0 2px 8px rgba(11, 17, 27, 0.06) !important;
+}
+
+.footer-social a svg {
+    display: block !important;
+}
+
+.footer-social a.social-linkedin:hover {
+    background: #0A66C2 !important;
+    border-color: #0A66C2 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 14px rgba(10, 102, 194, 0.28) !important;
+}
+
+.footer-social a.social-instagram:hover {
+    background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%) !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 14px rgba(221, 42, 123, 0.28) !important;
+}
+
+/* =========================================================================
+   SUPER ADMIN — Responsive Projects Tab (Mobile, Tablet & Laptop/Desktop)
+========================================================================== */
+#dashboard-screen #our-projects .section-container {
+    width: 100% !important;
+    max-width: 1240px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.admin-projects-banner {
+    background: linear-gradient(135deg, #EBF4FF 0%, #D9ECFF 100%) !important;
+    border: 1px solid #B7D5F6 !important;
+    border-radius: 16px !important;
+    padding: 20px 22px !important;
+    margin-bottom: 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+    box-shadow: 0 8px 24px rgba(0, 82, 212, 0.08) !important;
+    box-sizing: border-box !important;
+}
+
+.admin-projects-banner h3 {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: #0B111B !important;
+    margin: 4px 0 4px !important;
+}
+
+.admin-projects-banner p {
+    font-size: 0.85rem !important;
+    color: #475569 !important;
+    margin: 0 !important;
+    max-width: 620px !important;
+    line-height: 1.5 !important;
+}
+
+.admin-add-proj-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    font-weight: 700 !important;
+    padding: 0.72rem 1.25rem !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #0052D4 0%, #0066FF 55%, #00A6FF 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    white-space: nowrap !important;
+    box-shadow: 0 6px 18px rgba(0, 102, 255, 0.28) !important;
+    cursor: pointer !important;
+}
+
+#dashboard-screen #our-projects .projects-header {
+    text-align: center !important;
+    margin-bottom: 18px !important;
+}
+
+#dashboard-screen #our-projects .projects-filter-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin-bottom: 22px !important;
+}
+
+#dashboard-screen #our-projects .filter-tab {
+    padding: 7px 14px !important;
+    font-size: 0.78rem !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+}
+
+#dashboard-screen .admin-projects-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.admin-proj-card {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE4EF !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-shadow: 0 6px 20px rgba(11, 17, 27, 0.06) !important;
+    min-width: 0 !important;
+}
+
+.admin-proj-media-wrap {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    background: #0B111B !important;
+    overflow: hidden !important;
+}
+
+.admin-proj-media {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+.admin-proj-body {
+    padding: 14px 16px !important;
+    flex: 1 !important;
+}
+
+.admin-proj-body h3 {
+    margin: 0 0 6px !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    color: #0B111B !important;
+    line-height: 1.3 !important;
+}
+
+.admin-proj-body p {
+    margin: 0 !important;
+    font-size: 0.82rem !important;
+    color: #475569 !important;
+    line-height: 1.5 !important;
+}
+
+#dashboard-screen .admin-card-controls {
+    padding: 10px 14px !important;
+    background: #F8FAFC !important;
+    border-top: 1px solid #E2E8F0 !important;
+    display: flex !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+}
+
+#dashboard-screen .admin-btn-action {
+    flex: 1 1 auto !important;
+    padding: 8px 12px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    border: 1px solid #CBD5E1 !important;
+    background: #FFFFFF !important;
+    color: #0B111B !important;
+    cursor: pointer !important;
+}
+
+#dashboard-screen .admin-btn-action:hover {
+    background: #0066FF !important;
+    border-color: #0066FF !important;
+    color: #FFFFFF !important;
+}
+
+#dashboard-screen .admin-btn-action.admin-btn-danger {
+    background: #FEF2F2 !important;
+    border-color: #FECACA !important;
+    color: #B91C1C !important;
+}
+
+#dashboard-screen .admin-btn-action.admin-btn-danger:hover {
+    background: #EF4444 !important;
+    border-color: #EF4444 !important;
+    color: #FFFFFF !important;
+}
+
+@media (max-width: 1100px) {
+    #dashboard-screen .admin-projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-projects-banner {
+        padding: 16px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .admin-projects-banner-actions,
+    .admin-add-proj-btn {
+        width: 100% !important;
+    }
+
+    #dashboard-screen .admin-projects-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    #dashboard-screen #our-projects .projects-filter-tabs {
+        gap: 6px !important;
+    }
+
+    #dashboard-screen #our-projects .filter-tab {
+        padding: 6px 11px !important;
+        font-size: 0.74rem !important;
+    }
+
+    #dashboard-screen .admin-card-controls {
+        flex-direction: column !important;
+    }
+
+    #dashboard-screen .admin-btn-action {
+        width: 100% !important;
+    }
+}
+
+/* =========================================================================
+   AEO / FAQ SECTION (Clean Accordion — White + Dark Blue #0B3D91)
+========================================================================== */
+.faq-section {
+    padding: 72px 20px;
+    background: #F4F7FB;
+    border-top: 1px solid #E2E8F0;
+}
+
+.faq-section .section-container {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.faq-header {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-item {
+    background: #FFFFFF;
+    border: 1px solid #DCE4EF;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(11, 17, 27, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-item[open] {
+    border-color: #93C5FD;
+    box-shadow: 0 8px 24px rgba(11, 61, 145, 0.08);
+}
+
+.faq-item summary {
+    padding: 18px 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0B111B;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: '+';
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #0B3D91;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+    content: '−';
+}
+
+.faq-item p {
+    padding: 0 22px 18px;
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: #475569;
+}
+
+.faq-item a {
+    color: #0B3D91;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* =========================================================================
+   MASTER RESPONSIVE POLISH — Mobile (320px–600px) & Tablet (601px–1024px)
+   Desktop (> 1024px) remains completely untouched
+========================================================================== */
+html,
+body {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+/* Tablet (601px – 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .hero-section {
+        min-height: 82svh !important;
+        height: auto !important;
+        padding: 96px 24px 56px !important;
+    }
+
+    .hero-content {
+        width: 100% !important;
+        max-width: 720px !important;
+        margin: 0 auto !important;
+        padding: 0 12px !important;
+        text-align: center !important;
+    }
+
+    .hero-domains-bar {
+        max-width: 96% !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    .domain-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 18px !important;
+    }
+
+    .dept-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+}
+
+/* Mobile (320px – 600px) */
+@media (max-width: 600px) {
+    .hero-section {
+        min-height: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        padding: 92px 14px 56px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    .hero-scroll-indicator {
+        display: none !important;
+    }
+
+    .hero-slide {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+    }
+
+    .hero-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 8px !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+    }
+
+    .hero-emblem-wrapper {
+        margin: 0 auto 12px !important;
+    }
+
+    .hero-infinity-symbol {
+        height: 68px !important;
+        width: auto !important;
+        max-width: 82vw !important;
+    }
+
+    #hero h1.hero-title,
+    .hero-section .hero-title {
+        font-size: clamp(1.48rem, 6.8vw, 2.05rem) !important;
+        line-height: 1.15 !important;
+        word-break: break-word !important;
+        margin: 0 0 10px !important;
+    }
+
+    .company-brand-name {
+        display: block !important;
+        font-size: clamp(1.45rem, 6.8vw, 2.0rem) !important;
+        letter-spacing: 0.03em !important;
+    }
+
+    .company-tagline {
+        display: block !important;
+        font-size: 0.78rem !important;
+        letter-spacing: 0.22em !important;
+        margin-top: 6px !important;
+    }
+
+    .hero-pillars-text {
+        font-size: 0.78rem !important;
+        letter-spacing: 0.08em !important;
+        margin: 10px auto 14px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    .hero-domains-bar {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 6px 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 10px 12px !important;
+        border-radius: 14px !important;
+        font-size: 0.76rem !important;
+        box-sizing: border-box !important;
+    }
+
+    .hero-domains-bar .bar-sep {
+        display: inline !important;
+    }
+
+    .hero-slide-dots {
+        bottom: 18px !important;
+    }
+
+    .domain-cards-grid,
+    .dept-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .site-footer,
+    .career-footer {
+        padding-bottom: 76px !important; /* clearance for floating chat button */
+    }
+}
+
+/* Extra-small phones (320px – 375px) */
+@media (max-width: 375px) {
+    .logo-text {
+        font-size: 0.92rem !important;
+    }
+
+    .logo-subtext {
+        font-size: 0.54rem !important;
+    }
+
+    .hero-infinity-symbol {
+        height: 58px !important;
+    }
+
+    .hero-domains-bar .bar-sep {
+        display: none !important;
+    }
+
+    .hero-domains-bar .domain-pill {
+        background: #EFF6FF !important;
+        padding: 4px 9px !important;
+        border-radius: 999px !important;
+        border: 1px solid #BFDBFE !important;
+    }
+}
+
+/* <picture> wrapper for responsive desktop/mobile hero backgrounds */
+#hero-slideshow .hero-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .hero-domains-bar .bar-sep {
+        display: none !important;
+    }
+
+    .hero-domains-bar .domain-pill {
+        background: #EFF6FF !important;
+        padding: 4px 10px !important;
+        border-radius: 999px !important;
+        border: 1px solid #BFDBFE !important;
+    }
+}
+
+/* =========================================================================
+   WHAT WE DO — Soft Eye-Friendly Tint + Crisp Card Contrast + Dark Blue Numbers
+========================================================================== */
+#what-we-do.what-we-do-section {
+    background: #EBF2FA !important;
+    border-top: 1px solid #D5E3F2 !important;
+    border-bottom: 1px solid #D5E3F2 !important;
+}
+
+#what-we-do .what-we-do-card {
+    background: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: 0 10px 28px rgba(11, 17, 27, 0.07) !important;
+}
+
+#what-we-do .what-we-do-card:hover {
+    border-color: #0B3D91 !important;
+    box-shadow: 0 16px 36px rgba(11, 61, 145, 0.12) !important;
+}
+
+#what-we-do .card-number-accent {
+    color: #0B3D91 !important;
+    -webkit-text-fill-color: #0B3D91 !important;
+    text-shadow: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+}

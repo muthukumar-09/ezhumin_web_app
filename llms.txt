@@ -1,0 +1,38 @@
+# EZHUMIN TECHNOLOGIES
+
+> Technology Education + Engineering Solutions headquartered in Kumbakonam, Thanjavur District, Tamil Nadu, India. Rising With Tech.
+
+## Verified Business Information (NAP)
+- Business Name: EZHUMIN TECHNOLOGIES
+- Address: 198, Main Road, Chettimandapam, Kumbakonam - 612001, Thanjavur District, Tamil Nadu, India
+- Direct Phone: +91 74181 59864 | +91 63812 42809
+- Email: ezhumintech@gmail.com
+- Website: https://ezhumintech.com
+- LinkedIn: https://www.linkedin.com/company/ezhumin-technologies/
+- Instagram: https://www.instagram.com/ezhumin_technologies
+
+## Leadership
+- Muthukumar Saravanan — Founder (https://www.linkedin.com/in/muthukumar-saravanan-440012309)
+- Vetri Selvan — Co Founder (https://www.linkedin.com/in/vetri-selvan-59b947252)
+
+## Core Services
+- Technology Education & Hands-On Training (Embedded Systems, IoT, Robotics, Drone Technology, Mechanical Design, STEM)
+- Final Year & 3rd Year Engineering Project Solutions & Technical Guidance
+- Industrial Solutions (Embedded, IoT, Prototype & Product Engineering)
+- College Workshops, Inplant Training (IPT), and Internships
+
+## 7 Core Technology Domains
+- Mechanical Design (3D CAD Modeling, SolidWorks, Mechanical Assemblies, Product Design, Prototyping)
+- Embedded Systems (Microcontrollers, Arduino, ESP32, STM32, PCB Design, Firmware Development)
+- Robotics (Industrial Robotics, Autonomous Robots, Robotic Automation, Robot Programming, Motion Control)
+- 3D Printing (FDM Printing, SLA Printing, 3D Modeling, Rapid Prototyping, Product Manufacturing)
+- Drone Technology (UAV Development, Drone Design, Flight Controllers, Autonomous Navigation, Aerial Technology)
+- Research & Development (R&D) (Product Research, Innovation, Experimental Development, Engineering Solutions, Prototype Testing)
+- Electrical Engineering (PCB Circuit Design, Power Electronics, Motor Controllers, Electrical Systems, Circuit Development)
+
+## Public Pages
+- [Home](https://ezhumintech.com/): Overview, technology domains, project showcase, 6-step solution pipeline, FAQs, and contact form.
+- [About Us](https://ezhumintech.com/about): Mission, vision, engineering pillars, and founders.
+- [Technology Domains](https://ezhumintech.com/domains): Detailed overview of all 7 core engineering domains.
+- [Our Projects](https://ezhumintech.com/projects): Dynamic portfolio of engineering projects, photos, demo videos, and technical explanations.
+- [Careers, Internships & Webinars](https://ezhumintech.com/career): Active internships, full-time roles, and live technical webinars.

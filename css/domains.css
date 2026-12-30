@@ -1,0 +1,641 @@
+/* =========================================================================
+   EZHUMIN TECHNOLOGIES — Dedicated Dynamic Domains Page Styles
+   Matches screenshot reference: crisp light page + dark photo overlay cards
+========================================================================== */
+
+.domains-page-body {
+    margin: 0;
+    background: #F4F7FB;
+    color: #0B111B;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+}
+
+.domains-main {
+    padding-top: 84px;
+    min-height: 75vh;
+}
+
+.domains-container {
+    width: min(1280px, 92%);
+    margin: 0 auto;
+}
+
+/* =========================================================================
+   HEADER / SECTION INTRO
+========================================================================== */
+.domains-list-section {
+    padding: 3.5rem 0 5rem;
+    background:
+        radial-gradient(circle at 18% 12%, rgba(0, 102, 255, 0.08), transparent 44%),
+        radial-gradient(circle at 82% 18%, rgba(0, 166, 255, 0.08), transparent 44%),
+        linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%);
+}
+
+.domains-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 3.25rem;
+}
+
+.domains-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 18px 7px 10px;
+    border-radius: 999px;
+    background: #EBF4FF;
+    border: 1px solid #B7D5F6;
+    color: #0B3D91;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.15rem;
+}
+
+.domains-badge-pill img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #FFFFFF;
+}
+
+.domains-eyebrow {
+    margin: 0 0 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #0B3D91;
+}
+
+.domains-title {
+    margin: 0 0 0.85rem;
+    font-family: 'Space Grotesk', 'Outfit', sans-serif;
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    font-weight: 800;
+    color: #0B111B;
+    line-height: 1.1;
+}
+
+.domains-subtitle {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #475569;
+}
+
+/* =========================================================================
+   7-DOMAIN PHOTO OVERLAY CARDS GRID
+========================================================================== */
+.domains-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.dm-card {
+    position: relative;
+    min-height: 390px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0B111B;
+    border: 1px solid rgba(0, 102, 255, 0.24);
+    box-shadow: 0 14px 36px rgba(11, 17, 27, 0.14);
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.dm-card:hover,
+.dm-card:focus-visible {
+    transform: translateY(-7px);
+    border-color: rgba(0, 166, 255, 0.72);
+    box-shadow: 0 22px 48px rgba(0, 82, 212, 0.22);
+    outline: none;
+}
+
+.dm-card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+}
+
+.dm-card:hover .dm-card-bg {
+    transform: scale(1.07);
+}
+
+.dm-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(6, 10, 18, 0.50) 0%,
+        rgba(6, 10, 18, 0.74) 52%,
+        rgba(6, 10, 18, 0.94) 100%
+    );
+    z-index: 1;
+    transition: background 0.35s ease;
+}
+
+.dm-card:hover .dm-card-overlay {
+    background: linear-gradient(
+        180deg,
+        rgba(0, 40, 110, 0.48) 0%,
+        rgba(6, 10, 18, 0.72) 52%,
+        rgba(6, 10, 18, 0.95) 100%
+    );
+}
+
+.dm-card-inner {
+    position: relative;
+    z-index: 2;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.dm-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.dm-num-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #E0F2FE;
+    background: rgba(0, 102, 255, 0.34);
+    border: 1px solid rgba(125, 211, 252, 0.55);
+}
+
+.dm-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #E0F2FE;
+    background: rgba(0, 102, 255, 0.28);
+    border: 1px solid rgba(125, 211, 252, 0.48);
+    backdrop-filter: blur(8px);
+}
+
+.dm-card-title {
+    margin: 0 0 0.65rem;
+    font-family: 'Space Grotesk', 'Outfit', sans-serif;
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    line-height: 1.2;
+}
+
+.dm-card-desc {
+    margin: 0 0 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #E2E8F0;
+    flex: 1;
+}
+
+.dm-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 1.25rem;
+}
+
+.dm-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 4px 10px;
+    backdrop-filter: blur(6px);
+}
+
+.dm-card-cta {
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #7DD3FC;
+    transition: color 0.2s ease;
+}
+
+.dm-card:hover .dm-card-cta {
+    color: #FFFFFF;
+}
+
+.dm-card-arrow {
+    transition: transform 0.25s ease;
+}
+
+.dm-card:hover .dm-card-arrow {
+    transform: translateX(5px);
+}
+
+/* =========================================================================
+   DEDICATED DOMAIN DETAIL VIEW
+========================================================================== */
+.domain-detail-section {
+    padding: 2.5rem 0 5rem;
+    background: #F4F7FB;
+}
+
+.domains-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.6rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid #B7D5F6;
+    background: #FFFFFF;
+    color: #0B3D91;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 14px rgba(0, 82, 212, 0.08);
+    transition: all 0.2s ease;
+}
+
+.domains-back-btn:hover {
+    background: #EBF4FF;
+    transform: translateX(-3px);
+}
+
+.detail-hero {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    min-height: 330px;
+    display: flex;
+    align-items: flex-end;
+    background: #0B111B;
+    box-shadow: 0 18px 48px rgba(11, 17, 27, 0.16);
+    margin-bottom: 2rem;
+}
+
+.detail-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(6, 10, 18, 0.42) 0%,
+        rgba(6, 10, 18, 0.78) 60%,
+        rgba(6, 10, 18, 0.94) 100%
+    );
+}
+
+.detail-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2.25rem;
+    max-width: 820px;
+}
+
+.detail-hero-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.detail-category-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #7DD3FC;
+}
+
+.detail-title {
+    margin: 0 0 0.75rem;
+    font-family: 'Space Grotesk', 'Outfit', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.detail-lead {
+    margin: 0 0 1.25rem;
+    font-size: 1.05rem;
+    color: #E2E8F0;
+    line-height: 1.6;
+}
+
+.detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detail-split {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.detail-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE4EF;
+    border-radius: 18px;
+    padding: 1.75rem;
+    box-shadow: 0 8px 26px rgba(11, 17, 27, 0.06);
+}
+
+.detail-card-title {
+    margin: 0 0 1rem;
+    font-family: 'Space Grotesk', 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0B111B;
+}
+
+.detail-overview-text {
+    margin: 0 0 1.5rem;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #475569;
+}
+
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.domains-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.78rem 1.35rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0052D4 0%, #0066FF 55%, #00A6FF 100%);
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 102, 255, 0.28);
+}
+
+.domains-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.78rem 1.35rem;
+    border-radius: 10px;
+    background: #EBF4FF;
+    border: 1px solid #B7D5F6;
+    color: #0B3D91;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.detail-gallery-card {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #DCE4EF;
+    box-shadow: 0 8px 26px rgba(11, 17, 27, 0.08);
+    min-height: 260px;
+}
+
+.detail-gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.detail-check-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 11px;
+}
+
+.detail-check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.94rem;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.detail-check-list li::before {
+    content: '▸';
+    color: #0B3D91;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.detail-capabilities-wrap {
+    margin: 2rem 0;
+}
+
+.detail-section-heading {
+    margin: 0 0 1.25rem;
+    font-family: 'Space Grotesk', 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0B111B;
+}
+
+.detail-capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cap-card {
+    background: linear-gradient(135deg, #EBF4FF 0%, #D9ECFF 100%);
+    border: 1px solid #B7D5F6;
+    border-radius: 16px;
+    padding: 1.4rem;
+}
+
+.cap-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    color: #0B111B;
+}
+
+.cap-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #1E293B;
+    line-height: 1.55;
+}
+
+.detail-other-wrap {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid #DCE4EF;
+}
+
+.detail-other-heading {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: #0B111B;
+}
+
+.detail-other-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.other-chip {
+    padding: 0.52rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.other-chip:hover {
+    border-color: #0066FF;
+    color: #0B3D91;
+    background: #EBF4FF;
+}
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+========================================================================== */
+@media (max-width: 1080px) {
+    .domains-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-capabilities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 820px) {
+    .detail-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .domains-grid,
+    .detail-capabilities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dm-card {
+        min-height: 340px;
+    }
+
+    .detail-hero-content {
+        padding: 1.5rem;
+    }
+}
+
+/* =========================================================================
+   OVERRIDE GLOBAL LIGHT-THEME SECTION RULES ON DARK PHOTO CARDS & HERO
+========================================================================== */
+.dm-card h2,
+.dm-card .dm-card-title,
+.detail-hero h1,
+.detail-hero .detail-title {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55) !important;
+}
+
+.dm-card p,
+.dm-card .dm-card-desc,
+.detail-hero p,
+.detail-hero .detail-lead {
+    color: #F1F5F9 !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45) !important;
+}
+
+.dm-card .dm-card-overlay {
+    background: linear-gradient(
+        180deg,
+        rgba(6, 10, 18, 0.58) 0%,
+        rgba(6, 10, 18, 0.78) 52%,
+        rgba(6, 10, 18, 0.94) 100%
+    ) !important;
+}
+
+.dm-card .dm-card-cta,
+.dm-card .dm-card-cta span {
+    color: #7DD3FC !important;
+}
+
+.dm-card:hover .dm-card-cta,
+.dm-card:hover .dm-card-cta span {
+    color: #FFFFFF !important;
+}
+
+.dm-tag {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: rgba(255, 255, 255, 0.34) !important;
+}
+
+/* Ensure every Explore Domain card & button is 100% clickable on mobile, tablet & desktop */
+.dm-card {
+    position: relative;
+    z-index: 2;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dm-card-bg,
+.dm-card-overlay,
+.dm-card-inner,
+.dm-card-inner * {
+    pointer-events: none;
+}
+
+.detail-hero-bg,
+.detail-hero-overlay {
+    pointer-events: none;
+}
